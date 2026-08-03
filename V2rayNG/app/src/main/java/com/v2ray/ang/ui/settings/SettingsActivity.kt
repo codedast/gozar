@@ -15,9 +15,11 @@ import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -39,6 +41,7 @@ import com.v2ray.ang.ui.compose.SettingsSwitchItem
 import com.v2ray.ang.ui.compose.ThemeManager
 import com.v2ray.ang.ui.compose.verticalScrollbar
 import com.v2ray.ang.util.Utils
+import kotlinx.coroutines.launch
 
 class SettingsActivity : BaseComponentActivity() {
 
@@ -75,6 +78,9 @@ fun SettingsScreen(
     var observatorySettingsExpanded by rememberSaveable { mutableStateOf(false) }
     var advancedSettingsExpanded by rememberSaveable { mutableStateOf(false) }
     var modeSettingsExpanded by rememberSaveable { mutableStateOf(false) }
+    // GozarTahrim
+    var gtSettingsExpanded by rememberSaveable { mutableStateOf(false) }
+    var gtExtrasSettingsExpanded by rememberSaveable { mutableStateOf(false) }
 
     var localDns by rememberMmkvBool(AppConfig.PREF_LOCAL_DNS_ENABLED, false)
     var fakeDns by rememberMmkvBool(AppConfig.PREF_FAKE_DNS_ENABLED, false)
@@ -94,6 +100,22 @@ fun SettingsScreen(
     var fragmentLength by rememberMmkvString(AppConfig.PREF_FRAGMENT_LENGTH, "50-100")
     var fragmentInterval by rememberMmkvString(AppConfig.PREF_FRAGMENT_INTERVAL, "10-20")
     var fragmentMaxSplit by rememberMmkvString(AppConfig.PREF_FRAGMENT_MAXSPLIT, "10")
+
+    // GozarTahrim random-chunk fragmentation
+    var gtEnabled by rememberMmkvBool(AppConfig.PREF_GT_ENABLED, false)
+    var gtNativeProxy by rememberMmkvBool(AppConfig.PREF_GT_NATIVE_PROXY, false)
+    var gtNumFragment by rememberMmkvString(AppConfig.PREF_GT_NUM_FRAGMENT, "67")
+    var gtFragmentSleep by rememberMmkvString(AppConfig.PREF_GT_FRAGMENT_SLEEP, "1")
+
+    // GozarTahrim extras: Telegram notifications, auto-connect, Alt IP Finder
+    var gtTgEnabled by rememberMmkvBool(AppConfig.PREF_GT_TG_ENABLED, true)
+    var gtAnnounceEnabled by rememberMmkvBool(AppConfig.PREF_GT_ANNOUNCE_ENABLED, true)
+    var gtAnnounceBaseUrl by rememberMmkvString(AppConfig.PREF_GT_ANNOUNCE_BASE_URL, AppConfig.GT_ANNOUNCE_DEFAULT_BASE_URL)
+    var gtTgChannel by rememberMmkvString(AppConfig.PREF_GT_TG_CHANNEL, com.v2ray.ang.gozartahrim.GT_CHANNEL_NAME)
+    var gtAutoConnectInterval by rememberMmkvString(AppConfig.PREF_GT_AUTOCONNECT_INTERVAL, "30")
+    var gtAutoConnectBatch by rememberMmkvString(AppConfig.PREF_GT_AUTOCONNECT_BATCH, "5")
+    var gtAltIpFofaKey by rememberMmkvString(AppConfig.PREF_GT_ALTIP_FOFA_KEY, "")
+    var gtAltIpTimeout by rememberMmkvString(AppConfig.PREF_GT_ALTIP_TIMEOUT_MS, "5000")
     var observatoryLeastPingInterval by rememberMmkvString(AppConfig.PREF_OBSERVATORY_LEAST_PING_INTERVAL, AppConfig.OBSERVATORY_LEAST_PING_INTERVAL)
     var observatoryLeastLoadInterval by rememberMmkvString(AppConfig.PREF_OBSERVATORY_LEAST_LOAD_INTERVAL, AppConfig.OBSERVATORY_LEAST_LOAD_INTERVAL)
     var observatoryLeastLoadMethod by rememberMmkvString(AppConfig.PREF_OBSERVATORY_LEAST_LOAD_METHOD, AppConfig.OBSERVATORY_LEAST_LOAD_METHOD)
@@ -473,6 +495,110 @@ fun SettingsScreen(
                     selectedValue = muxXudpQuic,
                     enabled = mux && muxXudpConcurrencyInt >= 0,
                     onSelected = { muxXudpQuic = it }
+                )
+            }
+
+            CollapsiblePreferenceGroupHeader(
+                title = stringResource(R.string.title_gt_settings),
+                expanded = gtSettingsExpanded,
+                onExpandedChange = { gtSettingsExpanded = it }
+            )
+            if (gtSettingsExpanded) {
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_gt_enabled),
+                    summary = stringResource(R.string.summary_pref_gt_enabled),
+                    checked = gtEnabled,
+                    onCheckedChange = { gtEnabled = it }
+                )
+                SettingsEditItem(
+                    title = stringResource(R.string.title_pref_gt_num_fragment),
+                    value = gtNumFragment,
+                    enabled = gtEnabled,
+                    keyboardNumber = true,
+                    onValueChanged = { gtNumFragment = it }
+                )
+                SettingsEditItem(
+                    title = stringResource(R.string.title_pref_gt_fragment_sleep),
+                    value = gtFragmentSleep,
+                    enabled = gtEnabled,
+                    keyboardNumber = true,
+                    onValueChanged = { gtFragmentSleep = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_gt_native_proxy),
+                    summary = stringResource(R.string.summary_pref_gt_native_proxy),
+                    checked = gtNativeProxy,
+                    enabled = gtEnabled,
+                    onCheckedChange = { gtNativeProxy = it }
+                )
+            }
+
+            CollapsiblePreferenceGroupHeader(
+                title = stringResource(R.string.title_gt_extras_settings),
+                expanded = gtExtrasSettingsExpanded,
+                onExpandedChange = { gtExtrasSettingsExpanded = it }
+            )
+            if (gtExtrasSettingsExpanded) {
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_gt_tg_enabled),
+                    summary = stringResource(R.string.summary_pref_gt_tg_enabled),
+                    checked = gtTgEnabled,
+                    onCheckedChange = { gtTgEnabled = it }
+                )
+                SettingsSwitchItem(
+                    title = stringResource(R.string.title_pref_gt_announce_enabled),
+                    summary = stringResource(R.string.summary_pref_gt_announce_enabled),
+                    checked = gtAnnounceEnabled,
+                    onCheckedChange = { gtAnnounceEnabled = it }
+                )
+                SettingsEditItem(
+                    title = stringResource(R.string.title_pref_gt_announce_base_url),
+                    value = gtAnnounceBaseUrl,
+                    enabled = gtAnnounceEnabled,
+                    onValueChanged = { gtAnnounceBaseUrl = it }
+                )
+                run {
+                    val gtCtx = LocalContext.current
+                    val gtScope = rememberCoroutineScope()
+                    SettingsMenuItem(
+                        title = stringResource(R.string.title_pref_gt_announce_test),
+                        subtitle = stringResource(R.string.summary_pref_gt_announce_test),
+                        onClick = {
+                            gtScope.launch {
+                                val result = com.v2ray.ang.gozartahrim.AnnouncementManager.testNow(gtCtx)
+                                android.widget.Toast.makeText(gtCtx, result, android.widget.Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    )
+                }
+                SettingsEditItem(
+                    title = stringResource(R.string.title_pref_gt_tg_channel),
+                    value = gtTgChannel,
+                    enabled = gtTgEnabled,
+                    onValueChanged = { gtTgChannel = it }
+                )
+                SettingsEditItem(
+                    title = stringResource(R.string.title_pref_gt_autoconnect_interval),
+                    value = gtAutoConnectInterval,
+                    keyboardNumber = true,
+                    onValueChanged = { gtAutoConnectInterval = it }
+                )
+                SettingsEditItem(
+                    title = stringResource(R.string.title_pref_gt_autoconnect_batch),
+                    value = gtAutoConnectBatch,
+                    keyboardNumber = true,
+                    onValueChanged = { gtAutoConnectBatch = it }
+                )
+                SettingsEditItem(
+                    title = stringResource(R.string.title_pref_gt_altip_fofa_key),
+                    value = gtAltIpFofaKey,
+                    onValueChanged = { gtAltIpFofaKey = it }
+                )
+                SettingsEditItem(
+                    title = stringResource(R.string.title_pref_gt_altip_timeout),
+                    value = gtAltIpTimeout,
+                    keyboardNumber = true,
+                    onValueChanged = { gtAltIpTimeout = it }
                 )
             }
 

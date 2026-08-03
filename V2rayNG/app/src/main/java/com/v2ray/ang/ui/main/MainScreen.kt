@@ -187,6 +187,9 @@ fun MainScreen(
         QRCodeDialog(bitmap = shareQRCodeBitmap, onDismiss = { onAction(MainAction.DismissQRCodeDialog) })
     }
 
+    // GozarTahrim: one-time Telegram channel introduction
+    com.v2ray.ang.gozartahrim.TelegramPromoDialog()
+
     ModalNavigationDrawer(
         drawerState = drawerState,
         drawerContent = {

@@ -130,6 +130,12 @@
             android:name=".ui.logcat.LogcatActivity"
             android:exported="false" />
         <activity
+            android:name=".gozartahrim.altip.AltIpFinderActivity"
+            android:exported="false" />
+        <activity
+            android:name=".gozartahrim.MessagesActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.routing.RoutingSettingActivity"
             android:exported="false" />
         <activity
