@@ -9,6 +9,20 @@
 
 ---
 
+## 📖 راهنمای کامل / Full guide
+
+آموزش گام‌به‌گام نصب و استفاده — شامل آموزش کامل ابزار یافتن آی‌پی جایگزین:
+
+Step-by-step installation and usage guide, including a complete Alt IP Finder walkthrough:
+
+| زبان / Language | لینک / Link |
+| --- | --- |
+| فارسی | **[codedast.github.io/gozar](https://codedast.github.io/gozar/)** |
+| English | **[codedast.github.io/gozar/en](https://codedast.github.io/gozar/en/)** |
+| Русский | **[codedast.github.io/gozar/ru](https://codedast.github.io/gozar/ru/)** |
+
+---
+
 ## دانلود / Download
 
 آخرین نسخه را از بخش Releases دانلود کنید:
