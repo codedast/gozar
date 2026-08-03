@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گذرتحریم — آموزش استفاده</title>
+<meta name="description" content="آموزش کامل نصب و استفاده از نرم‌افزار گذرتحریم؛ اپلیکیشن اندروید عبور از فیلترینگ بر پایه v2rayNG.">
+<meta property="og:title" content="گذرتحریم — آموزش استفاده">
+<meta property="og:description" content="آموزش کامل نصب و استفاده از نرم‌افزار گذرتحریم.">
+<meta property="og:locale" content="fa_IR">
+<style>
+:root{
+  --bg:#f6f7f9; --bg2:#ffffff; --fg:#16181d; --fg2:#5a6270;
+  --line:#e3e6ea; --brand:#1f7a5a; --brand2:#26a37a; --brand-soft:#e6f4ee;
+  --accent:#2b6cb0; --warn-bg:#fff6e5; --warn-line:#e8c37a; --warn-fg:#6b4a05;
+  --code-bg:#eceff3; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1115; --bg2:#161a21; --fg:#e8eaee; --fg2:#a0a8b6;
+    --line:#262c36; --brand:#3ec49a; --brand2:#2f9d7b; --brand-soft:#13251f;
+    --accent:#7db4ec; --warn-bg:#2a2313; --warn-line:#5c4a1d; --warn-fg:#e8c98a;
+    --code-bg:#1d222b; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:Vazirmatn,"Segoe UI",Tahoma,"Iranian Sans",system-ui,sans-serif;
+  line-height:1.9;font-size:16.5px;-webkit-text-size-adjust:100%;
+}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{
+  position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo .mark{
+  width:32px;height:32px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--brand2),var(--brand));
+  display:grid;place-items:center;color:#fff;font-size:17px;
+}
+nav.topnav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav.topnav a{
+  color:var(--fg2);padding:6px 11px;border-radius:8px;font-size:14.5px;
+}
+nav.topnav a:hover{background:var(--bg2);color:var(--fg);text-decoration:none}
+
+/* hero */
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,46px);margin:0 0 12px;letter-spacing:-.5px}
+.hero p.lead{font-size:clamp(16px,2.6vw,19px);color:var(--fg2);max-width:640px;margin:0 auto 26px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.badge{
+  font-size:13px;padding:4px 11px;border-radius:99px;
+  background:var(--brand-soft);color:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent);
+}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:11px;
+  font-weight:700;font-size:16px;border:1px solid transparent;transition:.15s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand2)}
+.btn-ghost{background:var(--bg2);color:var(--fg);border-color:var(--line);box-shadow:var(--shadow)}
+
+/* sections */
+section{padding:44px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+h2{font-size:clamp(22px,4vw,29px);margin:0 0 8px;display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+h2 .num{
+  width:34px;height:34px;flex:none;border-radius:10px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-size:16px;font-weight:800;
+}
+h3{font-size:19px;margin:30px 0 8px}
+.sub{color:var(--fg2);margin:0 0 22px;font-size:15.5px}
+p{margin:0 0 14px}
+
+/* cards */
+.card{
+  background:var(--bg2);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card h4{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:8px}
+.card p:last-child{margin-bottom:0}
+.card .ico{font-size:20px}
+
+/* steps */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps>li{
+  counter-increment:s;position:relative;padding:0 52px 4px 0;margin-bottom:26px;
+}
+ol.steps>li::before{
+  content:counter(s);position:absolute;inset-inline-start:0;top:2px;
+  width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);
+  border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);
+  display:grid;place-items:center;font-weight:800;font-size:15px;
+}
+ol.steps>li>strong{display:block;font-size:17.5px;margin-bottom:4px}
+ol.steps>li p{margin:0 0 8px;color:var(--fg2)}
+ol.steps ul{margin:8px 0;padding-inline-start:20px;color:var(--fg2)}
+
+/* table */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;
+  border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line)}
+th{background:color-mix(in srgb,var(--brand) 7%,var(--bg2));font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+code{background:var(--code-bg);padding:2px 7px;border-radius:6px;font-size:14px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;direction:ltr;display:inline-block}
+
+/* callouts */
+.note,.warn{border-radius:12px;padding:14px 18px;margin:16px 0;border:1px solid;font-size:15.5px}
+.note{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 28%,transparent)}
+.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-fg)}
+.note p:last-child,.warn p:last-child{margin-bottom:0}
+.note strong,.warn strong{font-weight:800}
+
+/* path chip */
+.path{
+  display:inline-flex;align-items:center;gap:6px;background:var(--code-bg);
+  border-radius:8px;padding:3px 10px;font-size:14.5px;font-weight:600;
+}
+
+/* faq */
+details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;
+  padding:0 18px;margin-bottom:10px;box-shadow:var(--shadow)}
+details[open]{padding-bottom:6px}
+summary{cursor:pointer;padding:15px 0;font-weight:700;list-style:none;font-size:16.5px;
+  display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";color:var(--brand);font-size:22px;font-weight:800;
+  transition:transform .2s;display:inline-block;transform:rotate(180deg)}
+details[open] summary::before{transform:rotate(270deg)}
+details p{color:var(--fg2);margin:0 0 12px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--fg2);font-size:15px}
+.flinks{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.disclaimer{font-size:13.5px;opacity:.85;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topbar">
+    <div class="logo"><span class="mark">گ</span> گذرتحریم</div>
+    <nav class="topnav">
+      <a href="#download">دانلود</a>
+      <a href="#install">نصب</a>
+      <a href="#start">شروع کار</a>
+      <a href="#features">امکانات ویژه</a>
+      <a href="#faq">مشکلات رایج</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <h1>گذرتحریم</h1>
+  <p class="lead">
+    اپلیکیشن اندروید عبور از فیلترینگ، ساخته‌شده روی هسته‌ی v2rayNG با قابلیت‌های اضافه‌ی
+    مخصوص شرایط اینترنت ایران. این صفحه، آموزش کامل نصب و استفاده است.
+  </p>
+  <div class="badges">
+    <span class="badge">نسخه ۲.۳.۲</span>
+    <span class="badge">اندروید ۷ به بالا</span>
+    <span class="badge">متن‌باز و رایگان</span>
+    <span class="badge">بدون تبلیغات</span>
+  </div>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/codedast/gozar/releases/latest">دانلود آخرین نسخه</a>
+    <a class="btn btn-ghost" href="#start">شروع آموزش</a>
+  </div>
+</div>
+
+<!-- ══════════ دانلود ══════════ -->
+<section id="download">
+  <div class="wrap">
+    <h2><span class="num">۱</span> دانلود فایل درست</h2>
+    <p class="sub">در صفحه‌ی Releases چند فایل APK می‌بینید. فقط یکی از آن‌ها را لازم دارید.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>نام فایل</th><th>مناسب چه کسی؟</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>universal.apk</code></td>
+            <td><strong>اگر مطمئن نیستید، همین را بگیرید.</strong> روی همه‌ی گوشی‌ها کار می‌کند، فقط حجمش بیشتر است.</td>
+          </tr>
+          <tr>
+            <td><code>arm64-v8a.apk</code></td>
+            <td>تقریباً همه‌ی گوشی‌های ۵ سال اخیر — کم‌حجم‌تر و پیشنهادی</td>
+          </tr>
+          <tr>
+            <td><code>armeabi-v7a.apk</code></td>
+            <td>گوشی‌های قدیمی‌تر ۳۲ بیتی</td>
+          </tr>
+          <tr>
+            <td><code>x86</code> و <code>x86_64</code></td>
+            <td>شبیه‌سازها و تبلت‌های اینتلی — کاربر عادی به این‌ها نیازی ندارد</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn btn-primary" href="https://github.com/codedast/gozar/releases/latest">رفتن به صفحه‌ی دانلود</a>
+    </div>
+
+    <div class="warn">
+      <p><strong>هشدار امنیتی:</strong> گذرتحریم را فقط از همین مخزن گیت‌هاب
+      (<code>github.com/codedast/gozar</code>) یا کانال رسمی دانلود کنید. نسخه‌هایی که در
+      کانال‌ها و سایت‌های متفرقه پخش می‌شوند ممکن است دستکاری شده باشند.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ نصب ══════════ -->
+<section id="install">
+  <div class="wrap">
+    <h2><span class="num">۲</span> نصب برنامه</h2>
+    <p class="sub">چون برنامه از گوگل‌پلی نصب نمی‌شود، اندروید یک بار اجازه می‌خواهد.</p>
+
+    <ol class="steps">
+      <li>
+        <strong>فایل APK را باز کنید</strong>
+        <p>بعد از پایان دانلود، از نوار اعلان‌ها یا از پوشه‌ی Downloads روی فایل بزنید.</p>
+      </li>
+      <li>
+        <strong>اجازه‌ی نصب را بدهید</strong>
+        <p>اندروید پیام «نصب از منابع ناشناس» یا «Install unknown apps» را نشان می‌دهد.
+        روی <em>تنظیمات</em> بزنید و گزینه را برای مرورگر یا فایل‌منیجرتان روشن کنید،
+        بعد برگردید و نصب را ادامه دهید.</p>
+      </li>
+      <li>
+        <strong>اگر Play Protect هشدار داد</strong>
+        <p>روی «به هر حال نصب کن» / <em>Install anyway</em> بزنید. این هشدار برای همه‌ی
+        برنامه‌های خارج از گوگل‌پلی نمایش داده می‌شود.</p>
+      </li>
+      <li>
+        <strong>برنامه را باز کنید</strong>
+        <p>آیکون گذرتحریم به صفحه‌ی اصلی گوشی اضافه شده است.</p>
+      </li>
+    </ol>
+
+    <div class="note">
+      <p><strong>به‌روزرسانی:</strong> برای نسخه‌های بعدی نیازی به حذف برنامه نیست —
+      فایل جدید را روی نسخه‌ی قبلی نصب کنید تا سرورها و تنظیماتتان حفظ شود.
+      خود برنامه هم وقتی نسخه‌ی تازه‌ای منتشر شود به شما اطلاع می‌دهد.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ شروع کار ══════════ -->
+<section id="start">
+  <div class="wrap">
+    <h2><span class="num">۳</span> اولین اتصال</h2>
+    <p class="sub">گذرتحریم خودش سرور ندارد؛ شما باید کانفیگ یا لینک اشتراک خودتان را وارد کنید.</p>
+
+    <h3>راه اول: افزودن لینک اشتراک (Subscription)</h3>
+    <p>اگر از فروشنده‌ای سرویس گرفته‌اید، معمولاً یک لینک طولانی به شما داده می‌شود که
+    مجموعه‌ای از سرورها را یک‌جا وارد می‌کند و خودکار به‌روز می‌شود.</p>
+    <ol class="steps">
+      <li>
+        <strong>منوی کشویی را باز کنید</strong>
+        <p>روی آیکون سه‌خط <span class="path">☰</span> در بالای صفحه بزنید و
+        <span class="path">گروه اشتراک‌ها</span> را انتخاب کنید.</p>
+      </li>
+      <li>
+        <strong>اشتراک جدید بسازید</strong>
+        <p>دکمه‌ی <span class="path">+</span> را بزنید، یک نام دلخواه بنویسید و
+        لینک اشتراک را در فیلد آدرس بچسبانید. ذخیره کنید.</p>
+      </li>
+      <li>
+        <strong>سرورها را به‌روز کنید</strong>
+        <p>به صفحه‌ی اصلی برگردید، از منوی سه‌نقطه گزینه‌ی
+        <span class="path">به‌روزرسانی اشتراک</span> را بزنید. فهرست سرورها ظاهر می‌شود.</p>
+      </li>
+    </ol>
+
+    <h3>راه دوم: افزودن یک کانفیگ تکی</h3>
+    <p>اگر فقط یک لینک کانفیگ دارید (که با <code>vless://</code>، <code>vmess://</code>،
+    <code>trojan://</code> یا <code>ss://</code> شروع می‌شود):</p>
+    <ul>
+      <li>لینک را کپی کنید، در برنامه دکمه‌ی <span class="path">+</span> را بزنید و
+      <span class="path">وارد کردن از کلیپ‌بورد</span> را انتخاب کنید.</li>
+      <li>یا اگر کیو‌آر کد دارید، گزینه‌ی <span class="path">اسکن کیو‌آر کد</span> را بزنید.</li>
+    </ul>
+
+    <h3>وصل شدن</h3>
+    <ol class="steps">
+      <li>
+        <strong>یک سرور انتخاب کنید</strong>
+        <p>در فهرست، روی سرور موردنظر بزنید تا علامت‌دار شود.</p>
+      </li>
+      <li>
+        <strong>دکمه‌ی گرد پایین صفحه را بزنید</strong>
+        <p>اولین بار اندروید اجازه‌ی ساخت VPN می‌خواهد؛ تأیید کنید. دکمه که سبز شد، متصل هستید.</p>
+      </li>
+      <li>
+        <strong>سرعت سرورها را بسنجید</strong>
+        <p>روی نوار پایین صفحه بزنید تا تأخیر سرور فعلی اندازه‌گیری شود. برای تست همه‌ی
+        سرورها، از منوی سه‌نقطه گزینه‌ی تست همه را بزنید — عدد کمتر یعنی بهتر.</p>
+      </li>
+    </ol>
+
+    <div class="note">
+      <p><strong>نکته:</strong> اگر وصل شدید ولی سایت‌ها باز نمی‌شوند، سرورتان احتمالاً
+      فیلتر شده. سرور دیگری را امتحان کنید و اگر باز هم نشد، سراغ بخش بعدی
+      (تکه‌تکه‌سازی گذرتحریم) بروید.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ امکانات ══════════ -->
+<section id="features">
+  <div class="wrap">
+    <h2><span class="num">۴</span> امکانات ویژه‌ی گذرتحریم</h2>
+    <p class="sub">این‌ها چیزهایی هستند که گذرتحریم را از v2rayNG معمولی جدا می‌کنند.</p>
+
+    <h3>تکه‌تکه‌سازی گذرتحریم (Fragment)</h3>
+    <p>روی بعضی اپراتورهای ایران، سامانه‌ی فیلترینگ نام دامنه‌ی سرور شما را داخل بسته‌های
+    اولیه‌ی اتصال می‌بیند و همان‌جا ارتباط را قطع می‌کند. این قابلیت آن بسته را به ده‌ها
+    تکه‌ی کوچک تصادفی می‌شکند تا سامانه نتواند نام دامنه را کنار هم بچیند و تشخیص دهد.</p>
+    <p><strong>کجاست؟</strong> <span class="path">تنظیمات ← GozarTahrim Fragment</span></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>گزینه</th><th>توضیح</th><th>پیش‌فرض</th></tr></thead>
+        <tbody>
+          <tr><td>فعال‌سازی گذرتحریم</td><td>روشن کردن تکه‌تکه‌سازی</td><td>خاموش</td></tr>
+          <tr><td>تعداد تکه‌ها</td><td>بسته به چند قسمت شکسته شود</td><td>۶۷</td></tr>
+          <tr><td>تأخیر بین تکه‌ها</td><td>فاصله‌ی زمانی هر تکه (میلی‌ثانیه)</td><td>۱</td></tr>
+          <tr><td>موتور تکه‌کننده‌ی داخلی</td><td>حالت آزمایشی — معمولاً لازم نیست</td><td>خاموش</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>اگر با تنظیمات پیش‌فرض جواب نگرفتید، «تعداد تکه‌ها» را بیشتر کنید (مثلاً ۱۰۰) یا
+    «تأخیر» را روی ۲ تا ۵ بگذارید. بعد از هر تغییر، یک بار قطع و دوباره وصل شوید.</p>
+
+    <h3>یافتن آی‌پی جایگزین (Alt IP Finder)</h3>
+    <p>اگر سرورتان پشت کلادفلر است و کند یا فیلتر شده، این ابزار آی‌پی‌های دیگری پیدا
+    می‌کند که به همان سرور می‌رسند ولی هنوز باز هستند.</p>
+    <p><strong>کجاست؟</strong> <span class="path">☰ ← یافتن آی‌پی جایگزین</span></p>
+    <ul>
+      <li>سرور موردنظرتان را انتخاب کنید و جستجو را شروع کنید.</li>
+      <li>برنامه آی‌پی‌ها را از محدوده‌های رسمی کلادفلر و جستجوی FOFA جمع می‌کند و
+      تک‌تک را با اتصال واقعی تست می‌کند.</li>
+      <li>آی‌پی‌های سالم در یک گروه اشتراک جدید ذخیره می‌شوند تا از فهرست سرورها استفاده کنید.</li>
+    </ul>
+    <div class="warn">
+      <p><strong>مهم:</strong> این ابزار خودش به اینترنت آزاد نیاز دارد، چون باید به
+      کلادفلر و FOFA وصل شود. <strong>اول به یک سرور سالم وصل شوید</strong>، بعد جستجو را
+      شروع کنید.</p>
+    </div>
+
+    <h3>اتصال خودکار به بهترین سرور</h3>
+    <p>به‌جای اینکه هر بار دستی سرورها را تست کنید، برنامه می‌تواند خودش این کار را
+    انجام دهد و روی بهترین سرور بماند.</p>
+    <p><strong>کجاست؟</strong> برای هر گروه جداگانه روشن می‌شود:
+    <span class="path">ویرایش اشتراک ← اتصال خودکار به بهترین سرور این گروه</span></p>
+    <p>فاصله‌ی بررسی (پیش‌فرض ۳۰ دقیقه) و تعداد سرورهایی که هر بار تست می‌شوند (پیش‌فرض ۵)
+    از <span class="path">تنظیمات ← امکانات گذرتحریم</span> قابل تغییر است.</p>
+
+    <h3>صندوق پیام و اطلاع‌رسانی</h3>
+    <p>اطلاعیه‌های مهم (مثلاً وقتی روش جدیدی برای عبور از فیلترینگ پیدا می‌شود) و پست‌های
+    کانال تلگرام، داخل خود برنامه به شما نشان داده می‌شوند — بدون اینکه لازم باشد تلگرام
+    باز کنید.</p>
+    <p><strong>کجاست؟</strong> دکمه‌ی کوچک کنار دکمه‌ی اتصال، یا
+    <span class="path">☰ ← پیام‌ها</span></p>
+
+    <div class="grid" style="margin-top:26px">
+      <div class="card">
+        <h4><span class="ico">🔄</span> به‌روزرسانی خودکار</h4>
+        <p>وقتی نسخه‌ی جدیدی منتشر شود، برنامه خودش به شما اطلاع می‌دهد.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">🌐</span> کاملاً فارسی</h4>
+        <p>تمام صفحه‌ها و تنظیمات فارسی‌سازی شده‌اند.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">📖</span> متن‌باز</h4>
+        <p>کد کامل برنامه روی گیت‌هاب در دسترس است و هر کسی می‌تواند بررسی‌اش کند.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ مشکلات رایج ══════════ -->
+<section id="faq">
+  <div class="wrap">
+    <h2><span class="num">۵</span> مشکلات رایج</h2>
+    <p class="sub">قبل از اینکه فکر کنید برنامه خراب است، این‌ها را امتحان کنید.</p>
+
+    <details open>
+      <summary>وصل می‌شوم ولی هیچ سایتی باز نمی‌شود</summary>
+      <p>رایج‌ترین حالت — یعنی سرور شما فیلتر شده یا از کار افتاده. به ترتیب امتحان کنید:</p>
+      <p>۱) سرور دیگری از فهرست انتخاب کنید. ۲) اشتراکتان را به‌روز کنید تا سرورهای تازه
+      بیایند. ۳) قابلیت تکه‌تکه‌سازی گذرتحریم را روشن کنید. ۴) اگر سرور پشت کلادفلر است،
+      از ابزار یافتن آی‌پی جایگزین استفاده کنید.</p>
+    </details>
+
+    <details>
+      <summary>اصلاً وصل نمی‌شود و بلافاصله قطع می‌شود</summary>
+      <p>معمولاً یعنی کانفیگ اشتباه است یا اشتراکتان منقضی شده. اول از فروشنده‌تان بپرسید
+      که سرویس فعال است. اگر فعال بود، لینک اشتراک را حذف و دوباره اضافه کنید.</p>
+      <p>گاهی هم اپراتور اتصال را در همان لحظه‌ی شروع قطع می‌کند؛ در این حالت
+      تکه‌تکه‌سازی گذرتحریم را روشن کنید.</p>
+    </details>
+
+    <details>
+      <summary>سرعت خیلی کند است</summary>
+      <p>از منوی سه‌نقطه همه‌ی سرورها را تست کنید و سروری با کمترین عدد تأخیر را انتخاب
+      کنید. اگر تکه‌تکه‌سازی را با تعداد تکه‌ی خیلی زیاد روشن کرده‌اید، عدد را کمتر کنید —
+      تکه‌ی بیشتر یعنی امنیت بیشتر ولی سرعت کمتر. قابلیت اتصال خودکار به بهترین سرور هم
+      کمک می‌کند همیشه روی سریع‌ترین سرور بمانید.</p>
+    </details>
+
+    <details>
+      <summary>گوشی می‌گوید برنامه نصب نشد</summary>
+      <p>اگر قبلاً نسخه‌ای از گذرتحریم یا v2rayNG با امضای متفاوت نصب بوده، اول آن را حذف
+      کنید. همچنین مطمئن شوید فایل کامل دانلود شده — دانلود ناقص همین خطا را می‌دهد.
+      اگر باز هم نشد، فایل <code>universal.apk</code> را امتحان کنید.</p>
+    </details>
+
+    <details>
+      <summary>بعد از مدتی اتصال خودبه‌خود قطع می‌شود</summary>
+      <p>معمولاً به‌خاطر بهینه‌سازی باتری اندروید است. در تنظیمات گوشی، بخش باتری،
+      گذرتحریم را روی «بدون محدودیت» یا «Unrestricted» بگذارید تا سیستم آن را در
+      پس‌زمینه نبندد.</p>
+    </details>
+
+    <details>
+      <summary>آیا گذرتحریم سرور رایگان دارد؟</summary>
+      <p>خیر. گذرتحریم فقط نرم‌افزار اتصال است و خودش سروری ارائه نمی‌دهد؛ شما باید
+      کانفیگ یا اشتراک خودتان را وارد کنید.</p>
+    </details>
+
+    <details>
+      <summary>اطلاعات من جایی فرستاده می‌شود؟</summary>
+      <p>سرورها، کانفیگ‌ها و ترافیک شما فقط روی گوشی خودتان می‌مانند و برای ما ارسال
+      نمی‌شوند. برنامه فقط برای دریافت اطلاعیه‌ها و شمارش تعداد کاربران فعال، یک
+      شناسه‌ی تصادفی بی‌نام می‌فرستد که به هویت شما وصل نیست. کد برنامه متن‌باز است و
+      می‌توانید خودتان بررسی کنید.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="https://github.com/codedast/gozar">مخزن گیت‌هاب</a>
+      <a href="https://github.com/codedast/gozar/releases/latest">دانلود آخرین نسخه</a>
+      <a href="https://t.me/gozartahrim">کانال تلگرام</a>
+    </div>
+    <p class="disclaimer">
+      گذرتحریم یک پروژه‌ی متن‌باز و فورکی از
+      <a href="https://github.com/2dust/v2rayNG">v2rayNG</a> است و هدفش دسترسی آزاد به
+      اطلاعات است. این برنامه سرویس اینترنت یا سرور نمی‌فروشد و مسئولیت استفاده از آن با
+      کاربر است.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
