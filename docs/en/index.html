@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GozarTahrim — Setup Guide for the Android Anti-Censorship App</title>
+<meta name="description" content="Complete guide to installing and using GozarTahrim, an open-source Android app based on v2rayNG for bypassing internet censorship, with TLS fragmentation and an Alt IP Finder.">
+<link rel="stylesheet" href="../assets/style.css">
+
+<link rel="canonical" href="https://codedast.github.io/gozar/en/">
+<link rel="alternate" hreflang="fa" href="https://codedast.github.io/gozar/">
+<link rel="alternate" hreflang="en" href="https://codedast.github.io/gozar/en/">
+<link rel="alternate" hreflang="ru" href="https://codedast.github.io/gozar/ru/">
+<link rel="alternate" hreflang="x-default" href="https://codedast.github.io/gozar/en/">
+
+<meta name="keywords" content="GozarTahrim, v2rayNG fork, anti-censorship, Android VPN, VLESS, TLS fragmentation, Cloudflare IP scanner, bypass DPI, Iran internet">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codedast.github.io/gozar/en/">
+<meta property="og:site_name" content="GozarTahrim">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="GozarTahrim — Setup Guide">
+<meta property="og:description" content="Install and use GozarTahrim, an open-source Android anti-censorship app based on v2rayNG.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GozarTahrim — Setup Guide">
+<meta name="twitter:description" content="Install and use GozarTahrim, an open-source Android anti-censorship app based on v2rayNG.">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topbar">
+    <div class="logo"><span class="mark">G</span> GozarTahrim</div>
+    <nav class="topnav">
+      <a href="#download">Download</a>
+      <a href="#install">Install</a>
+      <a href="#start">Getting started</a>
+      <a href="#features">Features</a>
+      <a href="#altip">Alt IP Finder</a>
+      <a href="#faq">Troubleshooting</a>
+      <span class="langs">
+        <a href="../" hreflang="fa" lang="fa">فا</a>
+        <a href="./" aria-current="true" hreflang="en" lang="en">EN</a>
+        <a href="../ru/" hreflang="ru" lang="ru">RU</a>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <h1>GozarTahrim</h1>
+  <p class="lead">
+    An open-source Android app for bypassing internet censorship, built on the v2rayNG core
+    with extra features designed for heavily filtered networks. This page is the complete
+    setup and usage guide.
+  </p>
+  <div class="badges">
+    <span class="badge">Version 2.3.2</span>
+    <span class="badge">Android 7.0+</span>
+    <span class="badge">Open source</span>
+    <span class="badge">No ads</span>
+  </div>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/codedast/gozar/releases/latest">Download latest release</a>
+    <a class="btn btn-ghost" href="#start">Start the guide</a>
+  </div>
+</div>
+
+<!-- ══════════ DOWNLOAD ══════════ -->
+<section id="download">
+  <div class="wrap">
+    <h2><span class="num">1</span> Pick the right file</h2>
+    <p class="sub">The Releases page lists several APK files. You only need one of them.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>File name</th><th>Who should download it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>universal.apk</code></td>
+            <td><strong>If you are unsure, take this one.</strong> Works on every device, just a larger download.</td>
+          </tr>
+          <tr>
+            <td><code>arm64-v8a.apk</code></td>
+            <td>Virtually every phone from the last five years — smaller and recommended</td>
+          </tr>
+          <tr>
+            <td><code>armeabi-v7a.apk</code></td>
+            <td>Older 32-bit devices</td>
+          </tr>
+          <tr>
+            <td><code>x86</code> and <code>x86_64</code></td>
+            <td>Emulators and Intel-based tablets — most users never need these</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn btn-primary" href="https://github.com/codedast/gozar/releases/latest">Go to the download page</a>
+    </div>
+
+    <div class="warn">
+      <p><strong>Security note:</strong> only download GozarTahrim from this GitHub repository
+      (<code>github.com/codedast/gozar</code>) or the official channel. Builds redistributed on
+      third-party sites and channels may have been tampered with.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ INSTALL ══════════ -->
+<section id="install">
+  <div class="wrap">
+    <h2><span class="num">2</span> Install the app</h2>
+    <p class="sub">The app is not distributed through Google Play, so Android asks for permission once.</p>
+
+    <ol class="steps">
+      <li>
+        <strong>Open the APK file</strong>
+        <p>When the download finishes, tap it in your notification shade or in the Downloads folder.</p>
+      </li>
+      <li>
+        <strong>Allow the installation</strong>
+        <p>Android shows an “Install unknown apps” prompt. Tap <em>Settings</em>, enable the
+        permission for your browser or file manager, then go back and continue.</p>
+      </li>
+      <li>
+        <strong>If Play Protect warns you</strong>
+        <p>Tap <em>Install anyway</em>. This warning appears for every app installed outside
+        Google Play.</p>
+      </li>
+      <li>
+        <strong>Open the app</strong>
+        <p>The GozarTahrim icon is now on your home screen.</p>
+      </li>
+    </ol>
+
+    <div class="note">
+      <p><strong>Updating:</strong> you do not need to uninstall anything for future releases —
+      install the new file over the old one and your servers and settings are preserved.
+      The app also notifies you when a new version is published.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GETTING STARTED ══════════ -->
+<section id="start">
+  <div class="wrap">
+    <h2><span class="num">3</span> Your first connection</h2>
+    <p class="sub">GozarTahrim does not provide servers. You supply your own config or subscription link.</p>
+
+    <h3>Option A: add a subscription link</h3>
+    <p>If you bought a service, you were most likely given a long link that imports a whole set
+    of servers at once and keeps them up to date automatically.</p>
+    <ol class="steps">
+      <li>
+        <strong>Open the drawer</strong>
+        <p>Tap the <span class="path">☰</span> icon at the top and choose
+        <span class="path">Subscription group</span>.</p>
+      </li>
+      <li>
+        <strong>Create a subscription</strong>
+        <p>Tap <span class="path">+</span>, give it any name you like, paste your subscription
+        link into the URL field, and save.</p>
+      </li>
+      <li>
+        <strong>Fetch the servers</strong>
+        <p>Go back to the main screen and choose <span class="path">Update subscription</span>
+        from the three-dot menu. Your server list appears.</p>
+      </li>
+    </ol>
+
+    <h3>Option B: add a single config</h3>
+    <p>If you only have one config link (starting with <code>vless://</code>,
+    <code>vmess://</code>, <code>trojan://</code> or <code>ss://</code>):</p>
+    <ul>
+      <li>Copy the link, tap <span class="path">+</span> in the app and choose
+      <span class="path">Import from clipboard</span>.</li>
+      <li>Or, if you have a QR code, choose <span class="path">Scan QR code</span>.</li>
+    </ul>
+
+    <h3>Connecting</h3>
+    <ol class="steps">
+      <li>
+        <strong>Select a server</strong>
+        <p>Tap a server in the list to select it.</p>
+      </li>
+      <li>
+        <strong>Tap the round button at the bottom</strong>
+        <p>Android asks to set up a VPN connection the first time — accept it. When the button
+        turns green, you are connected.</p>
+      </li>
+      <li>
+        <strong>Measure server speed</strong>
+        <p>Tap the bottom bar to test the current server's latency. To test every server, use
+        the test option in the three-dot menu — a lower number is better.</p>
+      </li>
+    </ol>
+
+    <div class="note">
+      <p><strong>Tip:</strong> if you connect but nothing loads, your server is most likely
+      blocked. Try another one, and if that does not help, move on to GozarTahrim Fragment below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FEATURES ══════════ -->
+<section id="features">
+  <div class="wrap">
+    <h2><span class="num">4</span> GozarTahrim's own features</h2>
+    <p class="sub">These are what set GozarTahrim apart from stock v2rayNG.</p>
+
+    <h3>GozarTahrim Fragment</h3>
+    <p>On many censored networks, the filtering system reads your server's domain name out of
+    the first packets of a connection and drops the connection right there. This feature splits
+    that packet into dozens of small random chunks, so the system cannot reassemble the hostname
+    and recognise it.</p>
+    <p><strong>Where:</strong> <span class="path">Settings → GozarTahrim Fragment</span></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Option</th><th>What it does</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td>Enable GozarTahrim</td><td>Turns fragmentation on</td><td>Off</td></tr>
+          <tr><td>Number of chunks</td><td>How many pieces the packet is split into</td><td>67</td></tr>
+          <tr><td>Delay between chunks</td><td>Interval between pieces, in milliseconds</td><td>1</td></tr>
+          <tr><td>Built-in fragmenter</td><td>Experimental mode — normally not needed</td><td>Off</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If the defaults do not work, raise the chunk count (try 100) or set the delay to
+    somewhere between 2 and 5. Disconnect and reconnect after each change.</p>
+
+    <h3>Alt IP Finder</h3>
+    <p>When your server sits behind Cloudflare and has become slow or blocked, this tool finds
+    other IP addresses that still reach the same server. It is exclusive to GozarTahrim and has
+    its own full guide below.</p>
+    <p><a href="#altip"><strong>→ Read the complete Alt IP Finder guide</strong></a></p>
+
+    <h3>Auto-connect to the best server</h3>
+    <p>Instead of testing servers by hand every time, the app can do it for you and stay on the
+    fastest one.</p>
+    <p><strong>Where:</strong> enabled per group —
+    <span class="path">Edit subscription → Auto-connect to the best server in this group</span></p>
+    <p>The check interval (default 30 minutes) and how many servers are tested each round
+    (default 5) are configurable under <span class="path">Settings → GozarTahrim extras</span>.</p>
+
+    <h3>In-app message box</h3>
+    <p>Important announcements — for example when a new way around the filtering is found — and
+    posts from the project's Telegram channel are shown inside the app itself, without you
+    having to open Telegram.</p>
+    <p><strong>Where:</strong> the small button next to the connect button, or
+    <span class="path">☰ → Messages</span></p>
+
+    <div class="grid" style="margin-top:26px">
+      <div class="card">
+        <h4><span class="ico">🔄</span> Automatic update checks</h4>
+        <p>The app tells you when a new version is released.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">🌐</span> Persian and English</h4>
+        <p>Every added screen is fully translated.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">📖</span> Open source</h4>
+        <p>The full source code is on GitHub for anyone to audit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ALT IP FINDER ══════════ -->
+<section id="altip">
+  <div class="wrap">
+    <h2><span class="num">5</span> Complete guide: Alt IP Finder</h2>
+    <p class="sub">GozarTahrim's most powerful tool — usually what saves you when every server
+    you have has become slow.</p>
+
+    <div class="note">
+      <p><strong>This tool is exclusive to GozarTahrim.</strong> Stock v2rayNG has nothing like
+      it, and it works on <strong>GozarTahrim's own dedicated structure</strong>: results are
+      saved automatically into the app's own group format and are immediately usable from your
+      server list.</p>
+    </div>
+
+    <h3>What problem does it solve?</h3>
+    <p>Many servers sit behind Cloudflare's network. Cloudflare has millions of IP addresses
+    that <em>all reach your server</em> — but only some of them are fast and unblocked from
+    your country. The IP written in your config may be blocked or congested while thousands of
+    others on the same network work perfectly.</p>
+    <p>This tool finds the working ones and swaps in the address without touching anything else
+    in your config.</p>
+
+    <div class="warn">
+      <p><strong>Two requirements before you start:</strong></p>
+      <p>1) The selected server must be a <strong>VLESS</strong> profile. For other protocols
+      the tool stays disabled and shows an “unsupported” message.</p>
+      <p>2) <strong>You must already be connected to a working server.</strong> The tool itself
+      needs to reach Cloudflare and FOFA to collect candidates, and both are typically blocked
+      on censored networks. Without a connection the search fails.</p>
+    </div>
+
+    <h3>Step by step</h3>
+    <ol class="steps">
+      <li>
+        <strong>Connect to any working server</strong>
+        <p>Even a slow one is fine. It is only needed for this search.</p>
+      </li>
+      <li>
+        <strong>Select the server you want to improve</strong>
+        <p>On the main screen, tap the VLESS server you care about. The tool operates on
+        <em>that</em> exact server.</p>
+      </li>
+      <li>
+        <strong>Open the tool</strong>
+        <p><span class="path">☰ → Alt IP Finder</span></p>
+        <p>The name of your selected server is shown at the top — check it is the one you meant
+        before starting.</p>
+      </li>
+      <li>
+        <strong>Choose a country</strong>
+        <p>Starred (★) countries are pinned at the top of the list. Picking a country close to
+        you usually gives the lowest latency. If the results are poor, try Germany or Turkey.</p>
+      </li>
+      <li>
+        <strong>Start the search</strong>
+        <p>Tap start. A progress bar shows how many candidates have been tested. Depending on
+        your settings this takes anywhere from a few seconds to a couple of minutes.</p>
+      </li>
+      <li>
+        <strong>Save the results</strong>
+        <p>Working IPs are listed with their latency in milliseconds. Saving creates a new
+        subscription group containing all of them.</p>
+      </li>
+      <li>
+        <strong>Use the new group</strong>
+        <p>Back on the main screen there is a new group named something like <code>Home IPs</code>,
+        with one ready-to-use server per working IP. Pick the lowest latency and connect.</p>
+      </li>
+    </ol>
+
+    <h3>How to read the results</h3>
+    <p>Each generated server follows a fixed naming pattern, for example
+    <code>HomeCL [104.21.5.9]</code>:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Leading letters</td><td>The original server this IP was derived from</td></tr>
+          <tr><td><code>CL</code></td><td>Found in Cloudflare's official IP ranges</td></tr>
+          <tr><td><code>F</code></td><td>Found through a FOFA search</td></tr>
+          <tr><td><code>[…]</code></td><td>The alternate IP itself</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The latency shown for each IP comes from a real connection: the app opens a TCP
+    connection and then performs a full TLS handshake against your server's original domain
+    name. So the addresses you see did not merely respond to a ping — they actually completed a
+    handshake for your specific setup.</p>
+
+    <h3>Advanced settings</h3>
+    <p>Sample size and concurrency can be changed on the tool's own screen; the rest live under
+    <span class="path">Settings → GozarTahrim extras</span>.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Option</th><th>What it does</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td>Sample size</td><td>How many candidates to collect and test. More means better odds but a slower run</td><td>30</td></tr>
+          <tr><td>Concurrency</td><td>How many are tested at once. Lower it on weaker phones</td><td>20</td></tr>
+          <tr><td>Per-test timeout</td><td>How long to wait for each candidate, in milliseconds</td><td>5000</td></tr>
+          <tr><td>FOFA key</td><td>Your own key, if you have one. Empty means the app's built-in key</td><td>Empty</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The FOFA query itself is editable on the tool's screen, so if you know FOFA's syntax you
+    can write your own search.</p>
+
+    <h3>Practical tips</h3>
+    <div class="grid">
+      <div class="card">
+        <h4><span class="ico">🔁</span> Repeat it periodically</h4>
+        <p>IPs do not stay good forever. If a saved group slows down after a few days, run the
+        search again and build a fresh one.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">⚡</span> Combine it with auto-connect</h4>
+        <p>Enable “auto-connect to the best server” on the generated group so the app always
+        stays on the fastest IP.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">🔒</span> Your config stays intact</h4>
+        <p>Only the address changes. SNI, host and your keys are untouched, and the connection
+        stays encrypted.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">🗑</span> The original is not deleted</h4>
+        <p>The new group is created separately and your original server stays exactly where it was.</p>
+      </div>
+    </div>
+
+    <h3>If nothing is found</h3>
+    <ul>
+      <li>Make sure you were actually <strong>connected</strong> while searching.</li>
+      <li>Raise the sample size (try 100) and run it again.</li>
+      <li>Increase the per-test timeout — on a slow link, 5 seconds may not be enough.</li>
+      <li>Try a different country.</li>
+      <li>If your server is not behind Cloudflare at all, this tool cannot help; use
+      GozarTahrim Fragment instead.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ TROUBLESHOOTING ══════════ -->
+<section id="faq">
+  <div class="wrap">
+    <h2><span class="num">6</span> Troubleshooting</h2>
+    <p class="sub">Try these before concluding that something is broken.</p>
+
+    <details open>
+      <summary>I connect but no website loads</summary>
+      <p>The most common case — your server is blocked or down. In order:</p>
+      <p>1) Pick a different server from the list. 2) Update your subscription so fresh servers
+      arrive. 3) Turn on GozarTahrim Fragment. 4) If your server is behind Cloudflare, use the
+      Alt IP Finder.</p>
+    </details>
+
+    <details>
+      <summary>It never connects and drops immediately</summary>
+      <p>Usually a wrong config or an expired subscription. First confirm with your provider
+      that the service is active. If it is, remove the subscription and add it again.</p>
+      <p>Sometimes the network kills the connection at the moment it starts; in that case turn
+      on GozarTahrim Fragment.</p>
+    </details>
+
+    <details>
+      <summary>It is very slow</summary>
+      <p>Test all servers from the three-dot menu and pick the one with the lowest latency. If
+      you enabled fragmentation with a very high chunk count, lower it — more chunks means
+      better evasion but less speed. Auto-connect to the best server also helps you stay on the
+      fastest one.</p>
+    </details>
+
+    <details>
+      <summary>Alt IP Finder says “unsupported”</summary>
+      <p>The tool only works on <strong>VLESS</strong> servers. Select one of those and try
+      again. If it says no server is selected, tap a server on the main list first.
+      <a href="#altip">See the full guide here.</a></p>
+    </details>
+
+    <details>
+      <summary>My phone says the app was not installed</summary>
+      <p>If an older GozarTahrim or v2rayNG with a different signature is installed, uninstall
+      it first. Also make sure the file downloaded completely — a truncated download produces
+      this exact error. If it still fails, try <code>universal.apk</code>.</p>
+    </details>
+
+    <details>
+      <summary>The connection drops after a while</summary>
+      <p>Usually Android's battery optimisation. In your phone's battery settings, set
+      GozarTahrim to <em>Unrestricted</em> so the system does not kill it in the background.</p>
+    </details>
+
+    <details>
+      <summary>Does GozarTahrim provide free servers?</summary>
+      <p>No. GozarTahrim is only the client application; it does not provide any servers. You
+      supply your own config or subscription.</p>
+    </details>
+
+    <details>
+      <summary>Is any of my data sent anywhere?</summary>
+      <p>Your servers, configs and traffic stay on your device and are never sent to us. To
+      deliver announcements and count active users, the app sends only an anonymous random
+      identifier that is not tied to your identity. The source code is open and you can verify
+      this yourself.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="https://github.com/codedast/gozar">GitHub repository</a>
+      <a href="https://github.com/codedast/gozar/releases/latest">Latest release</a>
+      <a href="https://t.me/gozartahrim">Telegram channel</a>
+    </div>
+    <p class="disclaimer">
+      GozarTahrim is an open-source fork of
+      <a href="https://github.com/2dust/v2rayNG">v2rayNG</a> built to support free access to
+      information. It does not sell internet service or servers, and users are responsible for
+      how they use it.
+    </p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"SoftwareApplication",
+      "name":"GozarTahrim",
+      "operatingSystem":"Android 7.0+",
+      "applicationCategory":"UtilitiesApplication",
+      "softwareVersion":"2.3.2",
+      "url":"https://codedast.github.io/gozar/en/",
+      "downloadUrl":"https://github.com/codedast/gozar/releases/latest",
+      "isAccessibleForFree":true,
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+    },
+    {
+      "@type":"HowTo",
+      "inLanguage":"en",
+      "name":"How to install and use GozarTahrim",
+      "step":[
+        {"@type":"HowToStep","name":"Pick the right file","url":"https://codedast.github.io/gozar/en/#download"},
+        {"@type":"HowToStep","name":"Install the app","url":"https://codedast.github.io/gozar/en/#install"},
+        {"@type":"HowToStep","name":"Your first connection","url":"https://codedast.github.io/gozar/en/#start"},
+        {"@type":"HowToStep","name":"Alt IP Finder","url":"https://codedast.github.io/gozar/en/#altip"}
+      ]
+    },
+    {
+      "@type":"FAQPage",
+      "inLanguage":"en",
+      "mainEntity":[
+        {"@type":"Question","name":"I connect but no website loads",
+         "acceptedAnswer":{"@type":"Answer","text":"Your server is most likely blocked or down. Pick a different server, update your subscription, enable GozarTahrim Fragment, or use the Alt IP Finder if the server is behind Cloudflare."}},
+        {"@type":"Question","name":"Does GozarTahrim provide free servers?",
+         "acceptedAnswer":{"@type":"Answer","text":"No. GozarTahrim is only the client application and does not provide servers. You supply your own config or subscription link."}},
+        {"@type":"Question","name":"Is any of my data sent anywhere?",
+         "acceptedAnswer":{"@type":"Answer","text":"Your servers, configs and traffic stay on your device. The app sends only an anonymous random identifier to deliver announcements and count active users. The source code is open for verification."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
