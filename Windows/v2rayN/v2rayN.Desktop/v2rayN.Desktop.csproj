@@ -5,9 +5,9 @@
 		<ApplicationIcon>Assets\v2rayN.ico</ApplicationIcon>
 		<BuiltInComInteropSupport>true</BuiltInComInteropSupport>
 		<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
-		<AssemblyName>gozartahrim</AssemblyName>
-		<Product>gozartahrim</Product>
-		<AssemblyTitle>gozartahrim</AssemblyTitle>
+		<AssemblyName>Gozar</AssemblyName>
+		<Product>Gozar</Product>
+		<AssemblyTitle>Gozar</AssemblyTitle>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<CETCompat>false</CETCompat>
 	</PropertyGroup>

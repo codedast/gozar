@@ -21,4 +21,4 @@ $iscc = @(
 ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) { throw "Inno Setup 6 not found. Install it: winget install JRSoftware.InnoSetup" }
 
-& $iscc "/DAppVersion=$version" installer\gozartahrim.iss
+& $iscc "/DAppVersion=$version" installer\gozar.iss

@@ -2,7 +2,7 @@ namespace ServiceLib;
 
 public class Global
 {
-    public const string AppName = "gozartahrim";
+    public const string AppName = "Gozar";
     public const string TelegramChannelUrl = "https://t.me/gozartahrim";
     public const string TelegramAdminUrl = "https://t.me/mehrzero";
     public const string GithubUrl = "https://github.com";

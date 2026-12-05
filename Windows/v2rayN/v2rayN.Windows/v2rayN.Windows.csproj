@@ -6,9 +6,9 @@
 		<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
 		<GenerateSatelliteAssembliesForCore>true</GenerateSatelliteAssembliesForCore>
 		<UseWPF>true</UseWPF>
-		<AssemblyName>gozartahrim</AssemblyName>
-		<Product>gozartahrim</Product>
-		<AssemblyTitle>gozartahrim</AssemblyTitle>
+		<AssemblyName>Gozar</AssemblyName>
+		<Product>Gozar</Product>
+		<AssemblyTitle>Gozar</AssemblyTitle>
 		<ApplicationIcon>Resources\v2rayN.ico</ApplicationIcon>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>

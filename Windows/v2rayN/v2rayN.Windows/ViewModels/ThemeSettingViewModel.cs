@@ -42,6 +42,11 @@ public partial class ThemeSettingViewModel : MyReactiveObject
                 ChangePrimaryColor(swatch.ExemplarHue.Color);
             }
         }
+        else
+        {
+            // Gozar brand green
+            ChangePrimaryColor(System.Windows.Media.Color.FromRgb(0x1F, 0x7A, 0x5A));
+        }
     }
 
     private void BindingUI()

@@ -1,9 +1,9 @@
-; gozartahrim installer (Inno Setup 6)
+; Gozar installer (Inno Setup 6)
 ; Build:  ISCC.exe installer\gozartahrim.iss
 ; Input:  publish\win-x64  (dotnet publish output, see installer\build.ps1)
 
-#define AppName "gozartahrim"
-#define AppExe "gozartahrim.exe"
+#define AppName "Gozar"
+#define AppExe "Gozar.exe"
 #ifndef AppVersion
   #define AppVersion "8.0.3"
 #endif
@@ -13,7 +13,7 @@ AppId={{6E7C2B1A-3F4D-4C8E-9A51-0D2B7F6E9C41}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=codedast
-AppPublisherURL=https://github.com/codedast/gozartahrim
+AppPublisherURL=https://github.com/codedast/gozar
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
