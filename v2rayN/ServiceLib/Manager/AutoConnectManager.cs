@@ -42,7 +42,7 @@ public class AutoConnectManager
         finally
         {
             settings.LastCheckTime = now;
-            await ConfigHandler.SaveConfig(config);
+            await ConfigTextHandler.SaveConfig();
             _isRunning = false;
         }
     }
@@ -55,19 +55,19 @@ public class AutoConnectManager
             return;
         }
 
-        var current = await AppManager.Instance.GetProfileItem(currentId);
+        var current = await ConfigDbQuery.GetProfileItem(currentId);
         if (current is null || current.Subid.IsNullOrEmpty())
         {
             return;
         }
 
-        var subItem = await AppManager.Instance.GetSubItem(current.Subid);
+        var subItem = await ConfigDbQuery.GetSubItem(current.Subid);
         if (subItem is not { AutoConnectEnabled: true })
         {
             return;
         }
 
-        var groupProfiles = (await AppManager.Instance.ProfileItems(current.Subid))?
+        var groupProfiles = (await ConfigDbQuery.ProfileItems(current.Subid))?
             .Where(p => p.ConfigType != EConfigType.Custom && (p.ConfigType.IsComplexType() || p.Port > 0))
             .Take(Math.Max(settings.TestBatchSize, 1))
             .ToList();
@@ -109,7 +109,7 @@ public class AutoConnectManager
             return;
         }
 
-        if (await ConfigHandler.SetDefaultServerIndex(config, best.IndexId) == 0)
+        if (await ConfigTextHandler.SetDefaultServerIndex(best.IndexId) == 0)
         {
             Logging.SaveLog($"{_tag}: switched to a better server {best.IndexId} (delay={best.Delay}ms, speed={best.Speed})");
             AppEvents.CoreReloadRequested.Publish();

@@ -1,131 +1,142 @@
 namespace ServiceLib.ViewModels;
 
-public class OptionSettingViewModel : MyReactiveObject, ICloseable
+public partial class OptionSettingViewModel : MyReactiveObject, ICloseable
 {
     public event EventHandler? RequestClose;
 
     #region Core
 
-    [Reactive] public int LocalPort { get; set; }
-    [Reactive] public bool SecondLocalPortEnabled { get; set; }
-    [Reactive] public bool UdpEnabled { get; set; }
-    [Reactive] public bool SniffingEnabled { get; set; }
+    [Reactive] public partial int LocalPort { get; set; }
+    [Reactive] public partial bool SecondLocalPortEnabled { get; set; }
+    [Reactive] public partial bool UdpEnabled { get; set; }
+    [Reactive] public partial bool SniffingEnabled { get; set; }
     public IList<string> DestOverride { get; set; }
-    [Reactive] public bool RouteOnly { get; set; }
-    [Reactive] public bool AllowLANConn { get; set; }
-    [Reactive] public bool NewPort4LAN { get; set; }
-    [Reactive] public string User { get; set; }
-    [Reactive] public string Pass { get; set; }
-    [Reactive] public bool LogEnabled { get; set; }
-    [Reactive] public string Loglevel { get; set; }
-    [Reactive] public string DefFingerprint { get; set; }
-    [Reactive] public string DefUserAgent { get; set; }
-    [Reactive] public string SendThrough { get; set; }
-    [Reactive] public string BindInterface { get; set; }
-    [Reactive] public string Mux4SboxProtocol { get; set; }
-    [Reactive] public bool EnableCacheFile4Sbox { get; set; }
-    [Reactive] public int? HyUpMbps { get; set; }
-    [Reactive] public int? HyDownMbps { get; set; }
-    [Reactive] public bool EnableFragment { get; set; }
-    [Reactive] public bool EnableFinalFragment { get; set; }
-    [Reactive] public string FragmentPackets { get; set; }
-    [Reactive] public string FragmentLengths { get; set; }
-    [Reactive] public string FragmentDelays { get; set; }
-    [Reactive] public string FragmentMaxSplit { get; set; }
+    [Reactive] public partial bool RouteOnly { get; set; }
+    [Reactive] public partial bool AllowLANConn { get; set; }
+    [Reactive] public partial bool NewPort4LAN { get; set; }
+    [Reactive] public partial string User { get; set; }
+    [Reactive] public partial string Pass { get; set; }
+    [Reactive] public partial bool LogEnabled { get; set; }
+    [Reactive] public partial string Loglevel { get; set; }
+    [Reactive] public partial string DefFingerprint { get; set; }
+    [Reactive] public partial string DefUserAgent { get; set; }
+    [Reactive] public partial string SendThrough { get; set; }
+    [Reactive] public partial string BindInterface { get; set; }
+    [Reactive] public partial int? Mux4RayConcurrency { get; set; }
+    [Reactive] public partial int? Mux4RayXudpConcurrency { get; set; }
+    [Reactive] public partial string Mux4RayXudpProxyUDP443 { get; set; }
+    [Reactive] public partial string Mux4SboxProtocol { get; set; }
+    [Reactive] public partial bool EnableCacheFile4Sbox { get; set; }
+    [Reactive] public partial int? HyUpMbps { get; set; }
+    [Reactive] public partial int? HyDownMbps { get; set; }
+    [Reactive] public partial bool EnableFragment { get; set; }
+    [Reactive] public partial bool EnableFinalFragment { get; set; }
+    [Reactive] public partial string FragmentPackets { get; set; }
+    [Reactive] public partial string FragmentLengths { get; set; }
+    [Reactive] public partial string FragmentDelays { get; set; }
+    [Reactive] public partial string FragmentMaxSplit { get; set; }
 
     #endregion Core
 
     #region UI
 
-    [Reactive] public bool AutoRun { get; set; }
-    [Reactive] public bool EnableStatistics { get; set; }
-    [Reactive] public bool KeepOlderDedupl { get; set; }
-    [Reactive] public bool DisplayRealTimeSpeed { get; set; }
-    [Reactive] public bool EnableAutoAdjustMainLvColWidth { get; set; }
-    [Reactive] public bool AutoHideStartup { get; set; }
-    [Reactive] public bool Hide2TrayWhenClose { get; set; }
-    [Reactive] public bool MacOSShowInDock { get; set; }
-    [Reactive] public bool EnableDragDropSort { get; set; }
-    [Reactive] public bool DoubleClick2Activate { get; set; }
-    [Reactive] public int AutoUpdateInterval { get; set; }
-    [Reactive] public int TrayMenuServersLimit { get; set; }
-    [Reactive] public string CurrentFontFamily { get; set; }
-    [Reactive] public int SpeedTestTimeout { get; set; }
-    [Reactive] public string SpeedTestUrl { get; set; }
-    [Reactive] public int AutoConnectIntervalMinutes { get; set; }
-    [Reactive] public int AutoConnectTestBatchSize { get; set; }
-    [Reactive] public string SpeedPingTestUrl { get; set; }
-    [Reactive] public string UdpTestTarget { get; set; }
-    [Reactive] public int MixedConcurrencyCount { get; set; }
-    [Reactive] public bool EnableHWA { get; set; }
-    [Reactive] public string SubConvertUrl { get; set; }
-    [Reactive] public int MainGirdOrientation { get; set; }
-    [Reactive] public string GeoFileSourceUrl { get; set; }
-    [Reactive] public string SrsFileSourceUrl { get; set; }
-    [Reactive] public string RoutingRulesSourceUrl { get; set; }
-    [Reactive] public string IPAPIUrl { get; set; }
-    [Reactive] public string RootCertProvider { get; set; }
+    [Reactive] public partial bool AutoRun { get; set; }
+    [Reactive] public partial bool EnableStatistics { get; set; }
+    [Reactive] public partial bool KeepOlderDedupl { get; set; }
+    [Reactive] public partial bool DisplayRealTimeSpeed { get; set; }
+    [Reactive] public partial bool EnableAutoAdjustMainLvColWidth { get; set; }
+    [Reactive] public partial bool AutoHideStartup { get; set; }
+    [Reactive] public partial bool Hide2TrayWhenClose { get; set; }
+    [Reactive] public partial bool MacOSShowInDock { get; set; }
+    [Reactive] public partial bool EnableDragDropSort { get; set; }
+    [Reactive] public partial bool DoubleClick2Activate { get; set; }
+    [Reactive] public partial int AutoUpdateInterval { get; set; }
+    [Reactive] public partial string CurrentFontFamily { get; set; }
+    [Reactive] public partial bool EnableHWA { get; set; }
+    [Reactive] public partial string SubConvertUrl { get; set; }
+    [Reactive] public partial int MainGirdOrientation { get; set; }
+    [Reactive] public partial string GeoFileSourceUrl { get; set; }
+    [Reactive] public partial string SrsFileSourceUrl { get; set; }
+    [Reactive] public partial string RoutingRulesSourceUrl { get; set; }
+    [Reactive] public partial string RootCertProvider { get; set; }
+    [Reactive] public partial int AutoConnectIntervalMinutes { get; set; }
+    [Reactive] public partial int AutoConnectTestBatchSize { get; set; }
 
     #endregion UI
 
+    #region SpeedTest
+
+    [Reactive] public partial int SpeedTestTimeout { get; set; }
+    [Reactive] public partial string SpeedTestUrl { get; set; }
+    [Reactive] public partial string SpeedPingTestUrl { get; set; }
+    [Reactive] public partial string UdpTestTarget { get; set; }
+    [Reactive] public partial int MixedConcurrencyCount { get; set; }
+    [Reactive] public partial string IPAPIUrl { get; set; }
+
+    #endregion SpeedTest
+
     #region UI visibility
 
-    [Reactive] public bool BlIsWindows { get; set; }
-    [Reactive] public bool BlIsLinux { get; set; }
-    [Reactive] public bool BlIsIsMacOS { get; set; }
-    [Reactive] public bool BlIsNonWindows { get; set; }
+    [Reactive] public partial bool BlIsWindows { get; set; }
+    [Reactive] public partial bool BlIsLinux { get; set; }
+    [Reactive] public partial bool BlIsIsMacOS { get; set; }
+    [Reactive] public partial bool BlIsNonWindows { get; set; }
 
     #endregion UI visibility
 
     #region System proxy
 
-    [Reactive] public bool NotProxyLocalAddress { get; set; }
-    [Reactive] public string SystemProxyAdvancedProtocol { get; set; }
-    [Reactive] public string SystemProxyExceptions { get; set; }
-    [Reactive] public string CustomSystemProxyPacPath { get; set; }
-    [Reactive] public string CustomSystemProxyScriptPath { get; set; }
+    [Reactive] public partial bool NotProxyLocalAddress { get; set; }
+    [Reactive] public partial string SystemProxyAdvancedProtocol { get; set; }
+    [Reactive] public partial string SystemProxyExceptions { get; set; }
+    [Reactive] public partial string CustomSystemProxyPacPath { get; set; }
+    [Reactive] public partial string CustomSystemProxyScriptPath { get; set; }
 
     #endregion System proxy
 
     #region Tun mode
 
-    [Reactive] public bool TunAutoRoute { get; set; }
-    [Reactive] public bool TunStrictRoute { get; set; }
-    [Reactive] public string TunStack { get; set; }
-    [Reactive] public int TunMtu { get; set; }
-    [Reactive] public bool TunEnableIPv6Address { get; set; }
-    [Reactive] public string TunIcmpRouting { get; set; }
-    [Reactive] public bool TunEnableLegacyProtect { get; set; }
-    [Reactive] public string TunRouteExcludeAddress { get; set; }
+    [Reactive] public partial bool TunAutoRoute { get; set; }
+    [Reactive] public partial bool TunStrictRoute { get; set; }
+    [Reactive] public partial string TunStack { get; set; }
+    [Reactive] public partial int TunMtu { get; set; }
+    [Reactive] public partial bool TunEnableIPv6Address { get; set; }
+    [Reactive] public partial string TunIcmpRouting { get; set; }
+    [Reactive] public partial bool TunEnableLegacyProtect { get; set; }
+    [Reactive] public partial string TunDnsMode { get; set; }
+    [Reactive] public partial string TunRouteExcludeAddress { get; set; }
+    [Reactive] public partial string TunIPv4Address { get; set; }
+    [Reactive] public partial string TunIPv6Address { get; set; }
 
     #endregion Tun mode
 
     #region CoreType
 
-    [Reactive] public string CoreType1 { get; set; }
-    [Reactive] public string CoreType2 { get; set; }
-    [Reactive] public string CoreType3 { get; set; }
-    [Reactive] public string CoreType4 { get; set; }
-    [Reactive] public string CoreType5 { get; set; }
-    [Reactive] public string CoreType6 { get; set; }
-    [Reactive] public string CoreType7 { get; set; }
-    [Reactive] public string CoreType9 { get; set; }
+    [Reactive] public partial string CoreType1 { get; set; }
+    [Reactive] public partial string CoreType2 { get; set; }
+    [Reactive] public partial string CoreType3 { get; set; }
+    [Reactive] public partial string CoreType4 { get; set; }
+    [Reactive] public partial string CoreType5 { get; set; }
+    [Reactive] public partial string CoreType6 { get; set; }
+    [Reactive] public partial string CoreType7 { get; set; }
+    [Reactive] public partial string CoreType9 { get; set; }
+    [Reactive] public partial string CoreType14 { get; set; }
 
     #endregion CoreType
 
     #region GozarTahrim Extras
 
-    [Reactive] public bool AnnouncementEnabled { get; set; }
-    [Reactive] public string AnnouncementBaseUrl { get; set; }
+    [Reactive] public partial bool AnnouncementEnabled { get; set; }
+    [Reactive] public partial string AnnouncementBaseUrl { get; set; }
 
     #endregion GozarTahrim Extras
 
-    public ReactiveCommand<Unit, Unit> SaveCmd { get; }
-    public ReactiveCommand<Unit, Unit> TestAnnouncementCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> SaveCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> TestAnnouncementCmd { get; }
 
     public OptionSettingViewModel()
     {
-        _config = AppManager.Instance.Config;
+        _config = ConfigTextHandler.Config;
         BlIsWindows = Utils.IsWindows();
         BlIsLinux = Utils.IsLinux();
         BlIsIsMacOS = Utils.IsMacOS();
@@ -164,6 +175,9 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         DefUserAgent = _config.CoreBasicItem.DefUserAgent;
         SendThrough = _config.CoreBasicItem.SendThrough ?? string.Empty;
         BindInterface = _config.CoreBasicItem.BindInterface ?? string.Empty;
+        Mux4RayConcurrency = _config.Mux4RayItem.Concurrency;
+        Mux4RayXudpConcurrency = _config.Mux4RayItem.XudpConcurrency;
+        Mux4RayXudpProxyUDP443 = _config.Mux4RayItem.XudpProxyUDP443 ?? string.Empty;
         Mux4SboxProtocol = _config.Mux4SboxItem.Protocol;
         EnableCacheFile4Sbox = _config.CoreBasicItem.EnableCacheFile4Sbox;
         HyUpMbps = _config.HysteriaItem.UpMbps;
@@ -189,9 +203,20 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         MacOSShowInDock = _config.UiItem.MacOSShowInDock;
         EnableDragDropSort = _config.UiItem.EnableDragDropSort;
         DoubleClick2Activate = _config.UiItem.DoubleClick2Activate;
-        AutoUpdateInterval = _config.GuiItem.AutoUpdateInterval;
-        TrayMenuServersLimit = _config.GuiItem.TrayMenuServersLimit;
+        AutoUpdateInterval = _config.RoutingBasicItem.AutoUpdateInterval;
         CurrentFontFamily = _config.UiItem.CurrentFontFamily;
+        EnableHWA = _config.GuiItem.EnableHWA;
+        SubConvertUrl = _config.GuiItem.SubConvertUrl;
+        MainGirdOrientation = (int)_config.UiItem.MainGirdOrientation;
+        GeoFileSourceUrl = _config.RoutingBasicItem.GeoSourceUrl;
+        SrsFileSourceUrl = _config.RoutingBasicItem.SrsSourceUrl;
+        RoutingRulesSourceUrl = _config.RoutingBasicItem.RouteRulesTemplateSourceUrl;
+        RootCertProvider = _config.GuiItem.RootCertProvider;
+
+        #endregion UI
+
+        #region SpeedTest
+
         SpeedTestTimeout = _config.SpeedTestItem.SpeedTestTimeout;
         SpeedTestUrl = _config.SpeedTestItem.SpeedTestUrl;
         var autoConnectItem = _config.AutoConnectItem ??= new();
@@ -200,16 +225,9 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         MixedConcurrencyCount = _config.SpeedTestItem.MixedConcurrencyCount;
         SpeedPingTestUrl = _config.SpeedTestItem.SpeedPingTestUrl;
         UdpTestTarget = _config.SpeedTestItem.UdpTestTarget;
-        EnableHWA = _config.GuiItem.EnableHWA;
-        SubConvertUrl = _config.ConstItem.SubConvertUrl;
-        MainGirdOrientation = (int)_config.UiItem.MainGirdOrientation;
-        GeoFileSourceUrl = _config.ConstItem.GeoSourceUrl;
-        SrsFileSourceUrl = _config.ConstItem.SrsSourceUrl;
-        RoutingRulesSourceUrl = _config.ConstItem.RouteRulesTemplateSourceUrl;
         IPAPIUrl = _config.SpeedTestItem.IPAPIUrl;
-        RootCertProvider = _config.GuiItem.RootCertProvider;
 
-        #endregion UI
+        #endregion SpeedTest
 
         #region System proxy
 
@@ -230,7 +248,10 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         TunEnableIPv6Address = _config.TunModeItem.EnableIPv6Address;
         TunIcmpRouting = _config.TunModeItem.IcmpRouting;
         TunEnableLegacyProtect = _config.TunModeItem.EnableLegacyProtect;
+        TunDnsMode = _config.TunModeItem.DnsMode.NullIfEmpty() ?? Global.TunDnsModeDefault;
         TunRouteExcludeAddress = Utils.List2String(_config.TunModeItem.RouteExcludeAddress, true);
+        TunIPv4Address = _config.TunModeItem.IPv4Address;
+        TunIPv6Address = _config.TunModeItem.IPv6Address;
 
         #endregion Tun mode
 
@@ -298,6 +319,10 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
                 case 9:
                     CoreType9 = type;
                     break;
+
+                case 14:
+                    CoreType14 = type;
+                    break;
             }
         });
         await Task.CompletedTask;
@@ -348,6 +373,9 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         _config.CoreBasicItem.DefUserAgent = DefUserAgent;
         _config.CoreBasicItem.SendThrough = SendThrough.TrimEx();
         _config.CoreBasicItem.BindInterface = BindInterface.TrimEx();
+        _config.Mux4RayItem.Concurrency = Mux4RayConcurrency > 0 ? Mux4RayConcurrency : null;
+        _config.Mux4RayItem.XudpConcurrency = Mux4RayXudpConcurrency > 0 ? Mux4RayXudpConcurrency : null;
+        _config.Mux4RayItem.XudpProxyUDP443 = Mux4RayXudpProxyUDP443.NullIfEmpty();
         _config.Mux4SboxItem.Protocol = Mux4SboxProtocol;
         _config.CoreBasicItem.EnableCacheFile4Sbox = EnableCacheFile4Sbox;
         _config.HysteriaItem.UpMbps = HyUpMbps ?? 0;
@@ -368,11 +396,19 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         _config.UiItem.AutoHideStartup = AutoHideStartup;
         _config.UiItem.Hide2TrayWhenClose = Hide2TrayWhenClose;
         _config.UiItem.MacOSShowInDock = MacOSShowInDock;
-        _config.GuiItem.AutoUpdateInterval = AutoUpdateInterval;
+        _config.RoutingBasicItem.AutoUpdateInterval = AutoUpdateInterval;
         _config.UiItem.EnableDragDropSort = EnableDragDropSort;
         _config.UiItem.DoubleClick2Activate = DoubleClick2Activate;
-        _config.GuiItem.TrayMenuServersLimit = TrayMenuServersLimit;
         _config.UiItem.CurrentFontFamily = CurrentFontFamily;
+        _config.GuiItem.EnableHWA = EnableHWA;
+        _config.GuiItem.SubConvertUrl = SubConvertUrl;
+        _config.UiItem.MainGirdOrientation = (EGirdOrientation)MainGirdOrientation;
+        _config.RoutingBasicItem.GeoSourceUrl = GeoFileSourceUrl;
+        _config.RoutingBasicItem.SrsSourceUrl = SrsFileSourceUrl;
+        _config.RoutingBasicItem.RouteRulesTemplateSourceUrl = RoutingRulesSourceUrl;
+        _config.GuiItem.RootCertProvider = RootCertProvider;
+
+        // SpeedTest
         _config.SpeedTestItem.SpeedTestTimeout = SpeedTestTimeout;
         var autoConnectItem = _config.AutoConnectItem ??= new();
         autoConnectItem.IntervalMinutes = Math.Max(AutoConnectIntervalMinutes, 1);
@@ -381,14 +417,7 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         _config.SpeedTestItem.SpeedTestUrl = SpeedTestUrl;
         _config.SpeedTestItem.SpeedPingTestUrl = SpeedPingTestUrl;
         _config.SpeedTestItem.UdpTestTarget = UdpTestTarget;
-        _config.GuiItem.EnableHWA = EnableHWA;
-        _config.ConstItem.SubConvertUrl = SubConvertUrl;
-        _config.UiItem.MainGirdOrientation = (EGirdOrientation)MainGirdOrientation;
-        _config.ConstItem.GeoSourceUrl = GeoFileSourceUrl;
-        _config.ConstItem.SrsSourceUrl = SrsFileSourceUrl;
-        _config.ConstItem.RouteRulesTemplateSourceUrl = RoutingRulesSourceUrl;
         _config.SpeedTestItem.IPAPIUrl = IPAPIUrl;
-        _config.GuiItem.RootCertProvider = RootCertProvider;
 
         //systemProxy
         _config.SystemProxyItem.SystemProxyExceptions = SystemProxyExceptions;
@@ -405,7 +434,10 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         _config.TunModeItem.EnableIPv6Address = TunEnableIPv6Address;
         _config.TunModeItem.IcmpRouting = TunIcmpRouting;
         _config.TunModeItem.EnableLegacyProtect = TunEnableLegacyProtect;
+        _config.TunModeItem.DnsMode = TunDnsMode == Global.TunDnsModeDefault ? null : TunDnsMode;
         _config.TunModeItem.RouteExcludeAddress = Utils.String2List(TunRouteExcludeAddress);
+        _config.TunModeItem.IPv4Address = TunIPv4Address;
+        _config.TunModeItem.IPv6Address = TunIPv6Address;
 
         //GozarTahrim extras
         var announcementItem = _config.AnnouncementItem ??= new();
@@ -415,7 +447,7 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         //coreType
         await SaveCoreType();
 
-        if (await ConfigHandler.SaveConfig(_config) == 0)
+        if (await ConfigTextHandler.SaveConfig() == 0)
         {
             await AutoStartupHandler.UpdateTask(_config);
             AppManager.Instance.Reset();
@@ -469,6 +501,10 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
                     type = CoreType9;
                     break;
 
+                case 14:
+                    type = CoreType14;
+                    break;
+
                 default:
                     continue;
             }
@@ -482,7 +518,7 @@ public class OptionSettingViewModel : MyReactiveObject, ICloseable
         var announcementItem = _config.AnnouncementItem ??= new();
         announcementItem.Enabled = AnnouncementEnabled;
         announcementItem.BaseUrl = AnnouncementBaseUrl.TrimEx();
-        await ConfigHandler.SaveConfig(_config);
+        await ConfigTextHandler.SaveConfig();
 
         var result = await AnnouncementManager.Instance.TestNowAsync(_config);
         NoticeManager.Instance.Enqueue(result);

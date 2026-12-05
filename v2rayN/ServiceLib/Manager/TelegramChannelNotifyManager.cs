@@ -55,10 +55,10 @@ public class TelegramChannelNotifyManager
             // Prefer the app's own local proxy (only meaningful once the user is connected to a
             // working server), fall back to direct - Telegram is filtered in Iran, so this only
             // succeeds once a VPN connection is actually up; that's fine, it's retried every tick.
-            var html = await downloadService.TryDownloadString(url, true, string.Empty);
+            var html = await downloadService.TryDownloadString(url);
             if (html.IsNullOrEmpty())
             {
-                html = await downloadService.TryDownloadString(url, false, string.Empty);
+                html = await downloadService.TryDownloadString(url);
             }
             if (html.IsNullOrEmpty())
             {
@@ -96,7 +96,7 @@ public class TelegramChannelNotifyManager
                 .FirstOrDefault(href => !href.Contains("t.me/") || href.Contains($"t.me/{settings.ChannelUsername}/"));
 
             settings.LastMessagePostId = postId;
-            await ConfigHandler.SaveConfig(config);
+            await ConfigTextHandler.SaveConfig();
 
             if (messageText.IsNullOrEmpty() && imageUrl.IsNullOrEmpty())
             {

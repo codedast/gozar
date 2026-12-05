@@ -1,5 +1,3 @@
-using System.Security.Principal;
-
 namespace ServiceLib.Handler;
 
 public static class AutoStartupHandler
@@ -12,7 +10,8 @@ public static class AutoStartupHandler
         {
             await ClearTaskWindows();
 
-            if (config.GuiItem.AutoRun)
+            // Custom: always keep the elevated logon task on Windows
+            if (config.GuiItem.AutoRun || Utils.IsAdministrator())
             {
                 await SetTaskWindows();
             }
@@ -87,6 +86,7 @@ public static class AutoStartupHandler
     [SupportedOSPlatform("windows")]
     public static void AutoStartTaskService(string taskName, string fileName, string description)
     {
+#if false
         if (taskName.IsNullOrEmpty())
         {
             return;
@@ -117,6 +117,113 @@ public static class AutoStartupHandler
         task.Actions.Add(new Microsoft.Win32.TaskScheduler.ExecAction(fileName.AppendQuotes(), null, Path.GetDirectoryName(fileName)));
 
         taskService.RootFolder.RegisterTaskDefinition(taskName, task);
+#endif
+        if (string.IsNullOrEmpty(taskName))
+        {
+            return;
+        }
+
+        RunSchtasks($"/Delete /TN \"{taskName}\" /F");
+
+        if (string.IsNullOrEmpty(fileName))
+        {
+            return;
+        }
+
+        var workingDir = Path.GetDirectoryName(fileName) ?? string.Empty;
+
+        var taskXml = EmbedUtils.GetEmbedText(Global.TaskXmlTemplateFileName);
+
+        taskXml = taskXml
+            .Replace("{{DESCRIPTION}}", System.Security.SecurityElement.Escape(description ?? ""))
+            .Replace("{{EXEC_PATH}}", System.Security.SecurityElement.Escape(fileName ?? ""))
+            .Replace("{{ARGUMENTS}}", string.Empty)
+            .Replace("{{WORKING_DIRECTORY}}", System.Security.SecurityElement.Escape(workingDir ?? ""));
+
+        var taskXmlFileName = Utils.GetTempPath($"{Utils.GetGuid(false)}.xml");
+
+        File.WriteAllText(taskXmlFileName, taskXml);
+
+        RunSchtasks(
+            "/Create",
+            "/TN", taskName,
+            "/XML", taskXmlFileName,
+            "/F"
+        );
+    }
+
+    private static bool RunSchtasks(params string[] arguments)
+    {
+        var psi = new ProcessStartInfo
+        {
+            FileName = "schtasks.exe",
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+        };
+
+        foreach (var argument in arguments)
+        {
+            psi.ArgumentList.Add(argument);
+        }
+
+        using var process = Process.Start(psi);
+
+        if (process == null)
+        {
+            return false;
+        }
+
+        process.WaitForExit();
+
+        var output = process.StandardOutput.ReadToEnd();
+        var error = process.StandardError.ReadToEnd();
+        if (!string.IsNullOrEmpty(output))
+        {
+            Logging.SaveLog($"RunSchtasks output: {output}");
+        }
+        if (!string.IsNullOrEmpty(error))
+        {
+            Logging.SaveLog($"RunSchtasks error: {error}");
+        }
+
+        return process.ExitCode == 0;
+    }
+
+    /// <summary>
+    /// Custom: start the app through its elevated scheduled task (no UAC prompt).
+    /// Returns false when the task does not exist yet.
+    /// </summary>
+    public static bool RunTaskWindows()
+    {
+        try
+        {
+            return RunSchtasks("/Run", "/TN", GetAutoRunNameWindows());
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(_tag, ex);
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Custom: on Windows make sure the app runs elevated.
+    /// Uses the scheduled task when it exists, otherwise asks UAC once.
+    /// Returns true when this (non-elevated) process should exit.
+    /// </summary>
+    public static bool RelaunchElevatedIfNeeded()
+    {
+        if (!Utils.IsWindows() || Utils.IsAdministrator())
+        {
+            return false;
+        }
+        if (RunTaskWindows())
+        {
+            return true;
+        }
+        return ProcUtils.RebootAsAdmin();
     }
 
     private static string GetAutoRunNameWindows()
@@ -180,19 +287,16 @@ public static class AutoStartupHandler
     {
         try
         {
-            var launchAgentPath = GetLaunchAgentPathMacOS();
-            if (File.Exists(launchAgentPath))
-            {
-                var args = new[] { "-c", $"launchctl unload -w \"{launchAgentPath}\"" };
-                await Utils.GetCliWrapOutput(Global.LinuxBash, args);
-
-                File.Delete(launchAgentPath);
-            }
+            // Do not "launchctl unload" the agent: launchd then terminates the job's processes, which is
+            // v2rayN itself when it was started at login. The agent only runs at load, so removing the
+            // plist is enough to stop the next start.
+            File.Delete(GetLaunchAgentPathMacOS());
         }
         catch (Exception ex)
         {
             Logging.SaveLog(_tag, ex);
         }
+        await Task.CompletedTask;
     }
 
     [SupportedOSPlatform("macos")]

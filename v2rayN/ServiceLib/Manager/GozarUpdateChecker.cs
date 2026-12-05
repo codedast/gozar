@@ -64,7 +64,7 @@ public class GozarUpdateChecker
             });
 
             settings.UpdateLastNotifiedTag = tag;
-            await ConfigHandler.SaveConfig(config);
+            await ConfigTextHandler.SaveConfig();
         }
         catch (Exception ex)
         {

@@ -1,16 +1,11 @@
-using System.Reflection;
-using ServiceLib.Enums;
-using ServiceLib.Manager;
-using ServiceLib.Models;
-
 namespace ServiceLib.Tests.CoreConfig;
 
 internal static class CoreConfigTestFactory
 {
     public static void BindAppManagerConfig(Config config)
     {
-        var field = typeof(AppManager).GetField("_config", BindingFlags.Instance | BindingFlags.NonPublic);
-        field?.SetValue(AppManager.Instance, config);
+        var field = typeof(ConfigState).GetField("_current", BindingFlags.Instance | BindingFlags.NonPublic);
+        field?.SetValue(ConfigState.Instance, config);
     }
 
     public static Config CreateConfig(ECoreType vmessCoreType = ECoreType.Xray)
@@ -38,7 +33,7 @@ internal static class CoreConfigTestFactory
                     MainColumnItem = [],
                     WindowSizeItem = []
                 },
-            ConstItem = new ConstItem(),
+            ConstItem = new(),
             SpeedTestItem = new SpeedTestItem
             {
                 SpeedPingTestUrl = Global.SpeedPingTestUrls.First(),
@@ -150,6 +145,23 @@ internal static class CoreConfigTestFactory
         };
     }
 
+    public static ProfileItem CreateCustomOutboundNode(ECoreType coreType, string indexId = "node-custom-1",
+        string remarks = "demo-custom-outbound", string address = "custom_outbound.json")
+    {
+        return new ProfileItem
+        {
+            IndexId = indexId,
+            ConfigType = EConfigType.Outbound,
+            CoreType = coreType,
+            Remarks = remarks,
+            Address = address,
+            Port = 0,
+            Network = nameof(ETransport.raw),
+            StreamSecurity = string.Empty,
+            Subid = string.Empty,
+        };
+    }
+
     public static ProfileItem CreatePolicyGroupNode(ECoreType coreType, string indexId, string remarks,
         IEnumerable<string> childIndexIds)
     {
@@ -188,7 +200,8 @@ internal static class CoreConfigTestFactory
         return node;
     }
 
-    public static CoreConfigContext CreateContext(Config config, ProfileItem node, ECoreType runCoreType)
+    public static CoreConfigContext CreateContext(Config config, ProfileItem node, ECoreType runCoreType,
+        bool hasGlobalIPv6Address = true)
     {
         return new CoreConfigContext
         {
@@ -209,6 +222,7 @@ internal static class CoreConfigTestFactory
             FullConfigTemplate = null,
             IsTunEnabled = config.TunModeItem.EnableTun,
             ProtectDomainList = [],
+            HasGlobalIPv6Address = hasGlobalIPv6Address,
         };
     }
 
@@ -233,5 +247,45 @@ internal static class CoreConfigTestFactory
         config.TunModeItem.EnableTun = true;
         config.TunModeItem.RouteExcludeAddress = ["10.0.0.1/32", "192.168.1.0/24", "fc00::/7"];
         return config;
+    }
+
+    public static Config CreateConfigWithTun(ECoreType coreType, bool enableIPv6Address)
+    {
+        var config = CreateConfig(coreType);
+        config.TunModeItem.EnableTun = true;
+        config.TunModeItem.EnableIPv6Address = enableIPv6Address;
+        return config;
+    }
+
+    public static CoreConfigContext CreateFakeIpContext(ECoreType coreType, bool enableIPv6, bool blockAAAA)
+    {
+        var config = CreateConfig(coreType);
+        config.SimpleDNSItem.FakeIP = true;
+        config.SimpleDNSItem.FakeIPRange = "198.18.0.0/15";
+        config.SimpleDNSItem.FakeIPv6 = enableIPv6;
+        config.SimpleDNSItem.FakeIPv6Range = "2001:2::/48";
+        config.SimpleDNSItem.BlockAAAAQuery = blockAAAA;
+        BindAppManagerConfig(config);
+        var node = CreateVmessNode(coreType);
+        return CreateContext(config, node, coreType) with
+        {
+            RoutingItem = new RoutingItem
+            {
+                Id = "fakeip-test",
+                Remarks = "FakeIP test",
+                DomainStrategy = Global.AsIs,
+                DomainStrategy4Singbox = string.Empty,
+                RuleSet = JsonUtils.Serialize(new List<RulesItem>
+                {
+                    new()
+                    {
+                        Enabled = true,
+                        RuleType = ERuleType.DNS,
+                        OutboundTag = Global.ProxyTag,
+                        Domain = ["full:example.com"],
+                    },
+                }),
+            },
+        };
     }
 }

@@ -97,13 +97,13 @@ public class AltIpFinderHandler
     private async Task<string?> DownloadTextAsync(string url)
     {
         var downloadService = new DownloadService();
-        var viaProxy = await downloadService.TryDownloadString(url, true, BrowserUserAgent);
+        var viaProxy = await downloadService.TryDownloadString(url);
         if (viaProxy.IsNotEmpty())
         {
             return viaProxy;
         }
 
-        return await downloadService.TryDownloadString(url, false, BrowserUserAgent);
+        return await downloadService.TryDownloadString(url);
     }
 
     public async Task<AltIpFinderResult> TestCandidateAsync(string ip, int port, string sni)
@@ -223,7 +223,7 @@ public class AltIpFinderHandler
             return (0, null);
         }
 
-        var existingSubs = await AppManager.Instance.SubItems();
+        var existingSubs = await ConfigDbQuery.SubItems();
         var maxSort = existingSubs?.LastOrDefault()?.Sort ?? 0;
         var subItem = new SubItem
         {
@@ -233,7 +233,7 @@ public class AltIpFinderHandler
             Enabled = true,
             Sort = maxSort + 1,
         };
-        var addSubResult = await ConfigHandler.AddSubItem(_config, subItem);
+        var addSubResult = await ConfigDbHandler.AddSubItem(subItem);
         if (addSubResult != 0)
         {
             return (-1, null);
@@ -251,7 +251,7 @@ public class AltIpFinderHandler
 
             if (clone.ConfigType == EConfigType.VLESS)
             {
-                if (await ConfigHandler.AddVlessServer(_config, clone) == 0)
+                if (await ConfigDbHandler.AddVlessServer(clone) == 0)
                 {
                     added++;
                 }

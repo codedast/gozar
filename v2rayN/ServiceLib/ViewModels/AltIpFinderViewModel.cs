@@ -1,35 +1,34 @@
-using System.Reactive.Concurrency;
 
 namespace ServiceLib.ViewModels;
 
-public class AltIpFinderViewModel : MyReactiveObject, ICloseable
+public partial class AltIpFinderViewModel : MyReactiveObject, ICloseable
 {
     public event EventHandler? RequestClose;
 
     private readonly ProfileItem _source;
     private CancellationTokenSource? _cts;
 
-    [Reactive] public bool IsRunning { get; set; }
-    [Reactive] public string ProgressText { get; set; } = string.Empty;
-    [Reactive] public string? CustomFofaApiKey { get; set; }
-    [Reactive] public string CountryCode { get; set; } = "IR";
-    [Reactive] public int SampleCount { get; set; } = 30;
-    [Reactive] public int TestConcurrency { get; set; } = 20;
-    [Reactive] public FofaCountryPreset? SelectedPreset { get; set; }
-    [Reactive] public string Query { get; set; } = string.Empty;
+    [Reactive] public partial bool IsRunning { get; set; }
+    [Reactive] public partial string ProgressText { get; set; } = string.Empty;
+    [Reactive] public partial string? CustomFofaApiKey { get; set; }
+    [Reactive] public partial string CountryCode { get; set; } = "IR";
+    [Reactive] public partial int SampleCount { get; set; } = 30;
+    [Reactive] public partial int TestConcurrency { get; set; } = 20;
+    [Reactive] public partial FofaCountryPreset? SelectedPreset { get; set; }
+    [Reactive] public partial string Query { get; set; } = string.Empty;
 
     public List<FofaCountryPreset> Presets { get; } = FofaCountryPresets.All;
 
-    public IObservableCollection<AltIpFinderResult> Results { get; } = new ObservableCollectionExtended<AltIpFinderResult>();
+    public BulkObservableCollection<AltIpFinderResult> Results { get; } = [];
     public string? CreatedSubId { get; private set; }
 
-    public ReactiveCommand<Unit, Unit> StartCmd { get; }
-    public ReactiveCommand<Unit, Unit> CancelCmd { get; }
-    public ReactiveCommand<Unit, Unit> CloseCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> StartCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> CancelCmd { get; }
+    public ReactiveCommand<RxVoid, RxVoid> CloseCmd { get; }
 
     public AltIpFinderViewModel(ProfileItem source)
     {
-        _config = AppManager.Instance.Config;
+        _config = ConfigTextHandler.Config;
         _source = source;
 
         var settings = _config.AltIpFinderItem ??= new();
@@ -149,6 +148,6 @@ public class AltIpFinderViewModel : MyReactiveObject, ICloseable
         settings.SampleCount = SampleCount;
         settings.TestConcurrency = TestConcurrency;
         settings.CustomQuery = Query;
-        await ConfigHandler.SaveConfig(_config);
+        await ConfigTextHandler.SaveConfig();
     }
 }
