@@ -26,6 +26,13 @@ public partial class App
         var exePathKey = Utils.GetMd5(Utils.GetExePath());
 
         var rebootas = e.Args.Any(t => t == Global.RebootAs);
+
+        // Custom: always run elevated (UAC only the first time, then via scheduled task)
+        if (AutoStartupHandler.RelaunchElevatedIfNeeded())
+        {
+            Environment.Exit(0);
+            return;
+        }
         ProgramStarted = new EventWaitHandle(false, EventResetMode.AutoReset, exePathKey, out var bCreatedNew);
         if (!rebootas && !bCreatedNew)
         {
@@ -44,6 +51,13 @@ public partial class App
         AppManager.Instance.WindowDialog = new WindowDialog();
 
         AppManager.Instance.InitComponents();
+
+        // Custom: register the elevated logon task so later launches need no UAC
+        if (Utils.IsAdministrator())
+        {
+            _ = AutoStartupHandler.UpdateTask(ConfigTextHandler.Config);
+            _ = KillSwitchHandler.Apply(ConfigTextHandler.Config);
+        }
 
         RxAppBuilder.CreateReactiveUIBuilder()
             .WithWpf()

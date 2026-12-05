@@ -105,7 +105,7 @@ public static class ConfigTextHandler
         };
         config.TunModeItem ??= new TunModeItem
         {
-            EnableTun = false,
+            EnableTun = true,
             Mtu = 9000,
             IcmpRouting = Global.TunIcmpRoutingPolicies.First(),
             EnableLegacyProtect = true,

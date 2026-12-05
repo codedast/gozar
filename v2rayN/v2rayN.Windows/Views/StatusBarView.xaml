@@ -63,6 +63,17 @@
                         HorizontalAlignment="Left"
                         VerticalAlignment="Center"
                         AutomationProperties.Name="{x:Static resx:ResUI.TbEnableTunAs}" />
+                    <TextBlock
+                        Margin="{StaticResource MarginLeftRight8}"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource StatusbarItem}"
+                        Text="Kill Switch" />
+                    <ToggleButton
+                        x:Name="togKillSwitch"
+                        Margin="{StaticResource Margin4}"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="Kill Switch" />
                 </StackPanel>
 
                 <StackPanel

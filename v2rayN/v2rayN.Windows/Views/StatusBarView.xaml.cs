@@ -46,6 +46,7 @@ public partial class StatusBarView
             this.OneWayBind(ViewModel, vm => vm.SpeedProxyDisplay, v => v.txtSpeedProxyDisplay.Text).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.SpeedDirectDisplay, v => v.txtSpeedDirectDisplay.Text).DisposeWith(disposables);
             this.Bind(ViewModel, vm => vm.EnableTun, v => v.togEnableTun.IsChecked).DisposeWith(disposables);
+            this.Bind(ViewModel, vm => vm.EnableKillSwitch, v => v.togKillSwitch.IsChecked).DisposeWith(disposables);
 
             this.Bind(ViewModel, vm => vm.SystemProxySelected, v => v.cmbSystemProxy.SelectedIndex).DisposeWith(disposables);
             this.OneWayBind(ViewModel, vm => vm.RoutingItems, v => v.cmbRoutings2.ItemsSource).DisposeWith(disposables);
@@ -64,6 +65,10 @@ public partial class StatusBarView
                 interaction.SetOutput(RxVoid.Default);
             }).DisposeWith(disposables);
         });
+
+        // Custom: TUN is locked on while running elevated
+        togEnableTun.IsEnabled = !Utils.IsAdministrator();
+        togKillSwitch.IsEnabled = Utils.IsAdministrator();
 
         _ = RefreshIcon();
     }

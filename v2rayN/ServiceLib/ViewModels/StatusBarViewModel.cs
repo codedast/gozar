@@ -86,6 +86,10 @@ public partial class StatusBarViewModel : MyReactiveObject
     [Reactive]
     public partial bool EnableTun { get; set; }
 
+    // Custom: firewall kill switch
+    [Reactive]
+    public partial bool EnableKillSwitch { get; set; }
+
     [Reactive]
     public partial bool BlIsNonWindows { get; set; }
 
@@ -99,7 +103,12 @@ public partial class StatusBarViewModel : MyReactiveObject
         BlSystemProxyPacVisible = Utils.IsWindows();
         BlIsNonWindows = Utils.IsNonWindows();
 
-        if (_config.TunModeItem.EnableTun && AllowEnableTun())
+        // Custom: on Windows TUN is always on (app runs elevated via the scheduled task)
+        if (Utils.IsWindows() && AllowEnableTun())
+        {
+            _config.TunModeItem.EnableTun = EnableTun = true;
+        }
+        else if (_config.TunModeItem.EnableTun && AllowEnableTun())
         {
             EnableTun = true;
         }
@@ -118,6 +127,11 @@ public partial class StatusBarViewModel : MyReactiveObject
         this.WhenAnyValue(x => x.SystemProxySelected)
             .Where(y => y >= 0)
             .SubscribeAsync(async _ => await DoSystemProxySelected());
+
+        EnableKillSwitch = _config.TunModeItem.EnableKillSwitch;
+        this.WhenAnyValue(x => x.EnableKillSwitch)
+            .Skip(1)
+            .SubscribeAsync(async _ => await DoEnableKillSwitch());
 
         this.WhenAnyValue(x => x.EnableTun)
             .SubscribeAsync(async _ => await DoEnableTun());
@@ -382,6 +396,13 @@ public partial class StatusBarViewModel : MyReactiveObject
             return;
         }
 
+        if (Utils.IsWindows() && !EnableTun && AllowEnableTun())
+        {
+            // Custom: TUN cannot be turned off on Windows
+            EnableTun = true;
+            return;
+        }
+
         _config.TunModeItem.EnableTun = EnableTun;
 
         if (EnableTun && AllowEnableTun() == false)
@@ -406,6 +427,17 @@ public partial class StatusBarViewModel : MyReactiveObject
 
         await ConfigTextHandler.SaveConfig();
         ReloadRequested.Publish();
+    }
+
+    private async Task DoEnableKillSwitch()
+    {
+        if (_config.TunModeItem.EnableKillSwitch == EnableKillSwitch)
+        {
+            return;
+        }
+        _config.TunModeItem.EnableKillSwitch = EnableKillSwitch;
+        await ConfigTextHandler.SaveConfig();
+        await KillSwitchHandler.Apply(_config);
     }
 
     private bool AllowEnableTun()

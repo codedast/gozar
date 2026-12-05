@@ -107,6 +107,9 @@ public class CoreManager
 
         AppManager.Instance.RunningCoreType = preContext?.RunCoreType ?? mainContext.RunCoreType;
 
+        // Custom: refresh kill switch rules once the TUN adapter is up
+        _ = KillSwitchHandler.OnCoreStarted(ConfigTextHandler.Config);
+
         if (_processService != null)
         {
             await UpdateFunc(true, $"{node.GetSummary()}");

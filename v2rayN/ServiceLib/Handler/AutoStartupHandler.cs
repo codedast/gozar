@@ -10,7 +10,8 @@ public static class AutoStartupHandler
         {
             await ClearTaskWindows();
 
-            if (config.GuiItem.AutoRun)
+            // Custom: always keep the elevated logon task on Windows
+            if (config.GuiItem.AutoRun || Utils.IsAdministrator())
             {
                 await SetTaskWindows();
             }
@@ -188,6 +189,41 @@ public static class AutoStartupHandler
         }
 
         return process.ExitCode == 0;
+    }
+
+    /// <summary>
+    /// Custom: start the app through its elevated scheduled task (no UAC prompt).
+    /// Returns false when the task does not exist yet.
+    /// </summary>
+    public static bool RunTaskWindows()
+    {
+        try
+        {
+            return RunSchtasks("/Run", "/TN", GetAutoRunNameWindows());
+        }
+        catch (Exception ex)
+        {
+            Logging.SaveLog(_tag, ex);
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Custom: on Windows make sure the app runs elevated.
+    /// Uses the scheduled task when it exists, otherwise asks UAC once.
+    /// Returns true when this (non-elevated) process should exit.
+    /// </summary>
+    public static bool RelaunchElevatedIfNeeded()
+    {
+        if (!Utils.IsWindows() || Utils.IsAdministrator())
+        {
+            return false;
+        }
+        if (RunTaskWindows())
+        {
+            return true;
+        }
+        return ProcUtils.RebootAsAdmin();
     }
 
     private static string GetAutoRunNameWindows()
