@@ -1,0 +1,7 @@
+<resources>
+    <color name="gozar_window_bg">#FFFAF8F0</color>
+    <!-- Launch window matches the in-app splash background so there is no colour flash. -->
+    <style name="GozarLaunch" parent="AppThemeDayNight.NoActionBar">
+        <item name="android:windowBackground">@color/gozar_window_bg</item>
+    </style>
+</resources>

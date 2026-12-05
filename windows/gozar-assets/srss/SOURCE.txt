@@ -1,0 +1,1 @@
+source: SagerNet/sing-geoip@rule-set, SagerNet/sing-geosite@rule-set (GPL-3.0 / CC-BY-SA data), fetched 2026-09-25

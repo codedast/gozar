@@ -1,0 +1,671 @@
+{
+  "brand": "gozar | گذر",
+  "color": "#00634B",
+  "files": [
+    {
+      "file": "android/en/play-store-512.png",
+      "bytes": 15161,
+      "sha256": "d88bc28daf30984322f8458240cef77e64d9c495e08995079794706aced33237"
+    },
+    {
+      "file": "android/en/res/drawable/ic_launcher_foreground.xml",
+      "bytes": 2371,
+      "sha256": "085de2b59f357cb19c05c6f29de52b11034fb86d6a91d883e4dd91eab9915962"
+    },
+    {
+      "file": "android/en/res/drawable/ic_launcher_monochrome.xml",
+      "bytes": 2371,
+      "sha256": "085de2b59f357cb19c05c6f29de52b11034fb86d6a91d883e4dd91eab9915962"
+    },
+    {
+      "file": "android/en/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "bytes": 216,
+      "sha256": "7d07beb4833f489a810c084130e1765a1d4c5b4a4c5a0e6f75e83776414ed12a"
+    },
+    {
+      "file": "android/en/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "bytes": 216,
+      "sha256": "7d07beb4833f489a810c084130e1765a1d4c5b4a4c5a0e6f75e83776414ed12a"
+    },
+    {
+      "file": "android/en/res/mipmap-anydpi-v33/ic_launcher.xml",
+      "bytes": 281,
+      "sha256": "509ef5988bcd61f6b682556a603e924f3149da2f6c5c25c6c9f4f21036059bcd"
+    },
+    {
+      "file": "android/en/res/mipmap-anydpi-v33/ic_launcher_round.xml",
+      "bytes": 281,
+      "sha256": "509ef5988bcd61f6b682556a603e924f3149da2f6c5c25c6c9f4f21036059bcd"
+    },
+    {
+      "file": "android/en/res/mipmap-hdpi/ic_launcher.png",
+      "bytes": 1769,
+      "sha256": "ecbe3c11ddc17cf63532aac3c30a9c1dace4d24b9dd7a0442fa787d67b0b9ddd"
+    },
+    {
+      "file": "android/en/res/mipmap-hdpi/ic_launcher_round.png",
+      "bytes": 2218,
+      "sha256": "f3d7e068649585f050f2b63602400d661d32fcef08355cf9e3a2ebc510aa4f24"
+    },
+    {
+      "file": "android/en/res/mipmap-mdpi/ic_launcher.png",
+      "bytes": 1212,
+      "sha256": "55c11b8a68a70d34617fd20facfac595f4fac58c53cce082441aaac978f4cc63"
+    },
+    {
+      "file": "android/en/res/mipmap-mdpi/ic_launcher_round.png",
+      "bytes": 1505,
+      "sha256": "d918457bac7c59e2ef6060187406b3e96a57d3f782ef77cd6b9501611fdec4f7"
+    },
+    {
+      "file": "android/en/res/mipmap-xhdpi/ic_launcher.png",
+      "bytes": 2359,
+      "sha256": "437c98c059ab0f1194ef727364f2eacdcbf5d0cf80ec23b4677dcf2faf26d650"
+    },
+    {
+      "file": "android/en/res/mipmap-xhdpi/ic_launcher_round.png",
+      "bytes": 2922,
+      "sha256": "49293db9b99bf29b77d79ade1b0d1a6eb53ffa78076aed847aaf564bdd7e02dc"
+    },
+    {
+      "file": "android/en/res/mipmap-xxhdpi/ic_launcher.png",
+      "bytes": 3705,
+      "sha256": "4a2b472b0ccd0a56d6b62df3f622029dc711296263ed5b036495e46d51744fe5"
+    },
+    {
+      "file": "android/en/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "bytes": 4466,
+      "sha256": "4a0ff28926d703630df7d8198d2d3b20d2e6500ffd5bfcc1401d7c0ad0db7320"
+    },
+    {
+      "file": "android/en/res/mipmap-xxxhdpi/ic_launcher.png",
+      "bytes": 5149,
+      "sha256": "a17167379d925c729dfe369d1d583eea32deb911cf0f43076bf0846d6adc088c"
+    },
+    {
+      "file": "android/en/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "bytes": 6148,
+      "sha256": "4e47aa22d29b9afb70b3b4190f9e4101b3e624829af1bb6702bdad072bbfe2d3"
+    },
+    {
+      "file": "android/en/res/values/colors.xml",
+      "bytes": 74,
+      "sha256": "9410c7b8554332eb240f46ed4f975da38c40f609844d9508242f79305fb252da"
+    },
+    {
+      "file": "android/fa/play-store-512.png",
+      "bytes": 15625,
+      "sha256": "42eb22c0298a6757ef31adc0d1575400dd7e0e3469802f59248ae77f1fbcc5cb"
+    },
+    {
+      "file": "android/fa/res/drawable/ic_launcher_foreground.xml",
+      "bytes": 3620,
+      "sha256": "3fbdb6a466e6c8cb5073ec8179adaf39e81ecdc5fc60938d77af93a790346060"
+    },
+    {
+      "file": "android/fa/res/drawable/ic_launcher_monochrome.xml",
+      "bytes": 3620,
+      "sha256": "3fbdb6a466e6c8cb5073ec8179adaf39e81ecdc5fc60938d77af93a790346060"
+    },
+    {
+      "file": "android/fa/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "bytes": 216,
+      "sha256": "7d07beb4833f489a810c084130e1765a1d4c5b4a4c5a0e6f75e83776414ed12a"
+    },
+    {
+      "file": "android/fa/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "bytes": 216,
+      "sha256": "7d07beb4833f489a810c084130e1765a1d4c5b4a4c5a0e6f75e83776414ed12a"
+    },
+    {
+      "file": "android/fa/res/mipmap-anydpi-v33/ic_launcher.xml",
+      "bytes": 281,
+      "sha256": "509ef5988bcd61f6b682556a603e924f3149da2f6c5c25c6c9f4f21036059bcd"
+    },
+    {
+      "file": "android/fa/res/mipmap-anydpi-v33/ic_launcher_round.xml",
+      "bytes": 281,
+      "sha256": "509ef5988bcd61f6b682556a603e924f3149da2f6c5c25c6c9f4f21036059bcd"
+    },
+    {
+      "file": "android/fa/res/mipmap-hdpi/ic_launcher.png",
+      "bytes": 1865,
+      "sha256": "bdeb9dcf38d34bb496276eca19360cea79a1a266faa60f3fdfe3e9b75ce74d26"
+    },
+    {
+      "file": "android/fa/res/mipmap-hdpi/ic_launcher_round.png",
+      "bytes": 2333,
+      "sha256": "0e74ea4937ac1404419afc5ecdd2b7c69abd84d866c024524edea59d9c237d04"
+    },
+    {
+      "file": "android/fa/res/mipmap-mdpi/ic_launcher.png",
+      "bytes": 1226,
+      "sha256": "32dfeca6e8fee217c1432086d4b91cccafe0316d79edc1eb17183b6dc4e30aaa"
+    },
+    {
+      "file": "android/fa/res/mipmap-mdpi/ic_launcher_round.png",
+      "bytes": 1517,
+      "sha256": "7ed2294bf98ea112f1e9f714e49e40ff1bea4d8955e18eefae19ceb1338d93b3"
+    },
+    {
+      "file": "android/fa/res/mipmap-xhdpi/ic_launcher.png",
+      "bytes": 2468,
+      "sha256": "1a528cc42c866eb27e2dc50116b322d0842cded0bad43427f0ea042efbb3b968"
+    },
+    {
+      "file": "android/fa/res/mipmap-xhdpi/ic_launcher_round.png",
+      "bytes": 3031,
+      "sha256": "6a929d6268522ddc0022905e16c094331a2dd04efe700035be25765f4b208d96"
+    },
+    {
+      "file": "android/fa/res/mipmap-xxhdpi/ic_launcher.png",
+      "bytes": 3851,
+      "sha256": "36c8781a7fd11fd1c5188fc14ae99c99f3195b51aff4883b1665323d4f3456de"
+    },
+    {
+      "file": "android/fa/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "bytes": 4549,
+      "sha256": "d1fd15bb0e68548859d39008e70545ee93006a0ef094b72baa3d232db9b2a8ee"
+    },
+    {
+      "file": "android/fa/res/mipmap-xxxhdpi/ic_launcher.png",
+      "bytes": 5318,
+      "sha256": "771839c1469aab72bade27925978d7c12d040921275f816e3a070d6424288e89"
+    },
+    {
+      "file": "android/fa/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "bytes": 6320,
+      "sha256": "3b1746d9ba433564f4178ddd55ff681dd69d3d0b89afd3412d5bf0973e440d2d"
+    },
+    {
+      "file": "android/fa/res/values/colors.xml",
+      "bytes": 74,
+      "sha256": "9410c7b8554332eb240f46ed4f975da38c40f609844d9508242f79305fb252da"
+    },
+    {
+      "file": "png/app-icon-en-1024.png",
+      "bytes": 47775,
+      "sha256": "ee6db2dbf5162cc9cd692e74d951b75787bc60655754da5b40880fa690dcca9e"
+    },
+    {
+      "file": "png/app-icon-en-128.png",
+      "bytes": 3161,
+      "sha256": "2fbef33317c143060050909ae3fd2791b8c0b9805183d00a37ae43422439f8e3"
+    },
+    {
+      "file": "png/app-icon-en-16.png",
+      "bytes": 450,
+      "sha256": "c60805221fd52c736e3b9b04726fa0c0b5fb245759883b8e6ea83dd8885f08a3"
+    },
+    {
+      "file": "png/app-icon-en-192.png",
+      "bytes": 5149,
+      "sha256": "a17167379d925c729dfe369d1d583eea32deb911cf0f43076bf0846d6adc088c"
+    },
+    {
+      "file": "png/app-icon-en-20.png",
+      "bytes": 531,
+      "sha256": "70baf11a7536f66b50b34404d4b282643e20eed261648624b28feb3568dc5e7e"
+    },
+    {
+      "file": "png/app-icon-en-2048.png",
+      "bytes": 133893,
+      "sha256": "309ce6ccbf7c714a60bfc8c837abd98b32caba2e214c66f0ff462f9ff7d4cc78"
+    },
+    {
+      "file": "png/app-icon-en-24.png",
+      "bytes": 618,
+      "sha256": "4ce73e1ea542c3775880589ea933298b719f334335bc17581a997eb34167116d"
+    },
+    {
+      "file": "png/app-icon-en-256.png",
+      "bytes": 7243,
+      "sha256": "44f90fa1035ea96056c584e32a200bc6735fe7c281895aee58900cf9c6ffdffd"
+    },
+    {
+      "file": "png/app-icon-en-32.png",
+      "bytes": 830,
+      "sha256": "5a2f399c594122d1f21fee308566490d9f46036ca78967ce591ce00cef7f0b86"
+    },
+    {
+      "file": "png/app-icon-en-40.png",
+      "bytes": 985,
+      "sha256": "575bb3760426f1239cd5b82c14cd137cb634f4c9328939890738159bbddbd598"
+    },
+    {
+      "file": "png/app-icon-en-48.png",
+      "bytes": 1212,
+      "sha256": "55c11b8a68a70d34617fd20facfac595f4fac58c53cce082441aaac978f4cc63"
+    },
+    {
+      "file": "png/app-icon-en-512.png",
+      "bytes": 17913,
+      "sha256": "ceadcee2442295c2ea84bf4e1feae127b065701ab470bfc1b660ee821f98c069"
+    },
+    {
+      "file": "png/app-icon-en-64.png",
+      "bytes": 1581,
+      "sha256": "ea7d81dcbd3eda226f36941cf1999dafeb16fce8d06555c2bdd8be6e788808ca"
+    },
+    {
+      "file": "png/app-icon-en-96.png",
+      "bytes": 2359,
+      "sha256": "437c98c059ab0f1194ef727364f2eacdcbf5d0cf80ec23b4677dcf2faf26d650"
+    },
+    {
+      "file": "png/app-icon-fa-1024.png",
+      "bytes": 48202,
+      "sha256": "0a5bc17711ce0561cda6d7e85c1829025bfcc3e002ef4514f8e5b649fdb69136"
+    },
+    {
+      "file": "png/app-icon-fa-128.png",
+      "bytes": 3343,
+      "sha256": "94146deb86ea46fa58e1da2f18359ceb3ee1ee8c270d6e41c2f369b987288f67"
+    },
+    {
+      "file": "png/app-icon-fa-16.png",
+      "bytes": 442,
+      "sha256": "eed51f70edc237a271ce423b554d232319b88f5bc9df13be4c63fc3588bc4641"
+    },
+    {
+      "file": "png/app-icon-fa-192.png",
+      "bytes": 5318,
+      "sha256": "771839c1469aab72bade27925978d7c12d040921275f816e3a070d6424288e89"
+    },
+    {
+      "file": "png/app-icon-fa-20.png",
+      "bytes": 548,
+      "sha256": "0ef6efca015b95496d5d4bd0a5bb904bee142781d4035d1e7ddc817260bb7fb8"
+    },
+    {
+      "file": "png/app-icon-fa-2048.png",
+      "bytes": 135048,
+      "sha256": "8e8b4e3e95ef20f3369672bde9ff7ea7530c2d5a2034e6a012774ec2bef58716"
+    },
+    {
+      "file": "png/app-icon-fa-24.png",
+      "bytes": 625,
+      "sha256": "8562c456baacd39c7620f8269a7efc4f855da68e3a7090ab4f7c65d1054b0464"
+    },
+    {
+      "file": "png/app-icon-fa-256.png",
+      "bytes": 7468,
+      "sha256": "f780f0dd7151c9ab0c851708fbf44186e3333b654624da7fd9134c1d6728d6a7"
+    },
+    {
+      "file": "png/app-icon-fa-32.png",
+      "bytes": 847,
+      "sha256": "3426133e2cbbebf0287ccad2db68c5e9a6cf182a18524ce47ccbfd97c9dac0da"
+    },
+    {
+      "file": "png/app-icon-fa-40.png",
+      "bytes": 1002,
+      "sha256": "de8c71a877e44a59f4ad3da7ccab2e8b6c7617d4a431a30c01438eebee7c1f54"
+    },
+    {
+      "file": "png/app-icon-fa-48.png",
+      "bytes": 1226,
+      "sha256": "32dfeca6e8fee217c1432086d4b91cccafe0316d79edc1eb17183b6dc4e30aaa"
+    },
+    {
+      "file": "png/app-icon-fa-512.png",
+      "bytes": 18383,
+      "sha256": "a0e3f6383145bab13acc4f3503b1bafa1dcdb39b550d1a9ca9d47cf5b4a2cefd"
+    },
+    {
+      "file": "png/app-icon-fa-64.png",
+      "bytes": 1623,
+      "sha256": "1bed98ba6cff38d05911043662926937ea51ef31c86872e41be5fd27ce42ceb5"
+    },
+    {
+      "file": "png/app-icon-fa-96.png",
+      "bytes": 2468,
+      "sha256": "1a528cc42c866eb27e2dc50116b322d0842cded0bad43427f0ea042efbb3b968"
+    },
+    {
+      "file": "png/gozar-en-black-1024.png",
+      "bytes": 20415,
+      "sha256": "3c66af53033fdcce48f5be019a035ac84f442de7d74fc9e6f6c7b44083b60025"
+    },
+    {
+      "file": "png/gozar-en-black-2048.png",
+      "bytes": 49195,
+      "sha256": "2c160ec810bb8bc240f42486f31a80b5216c343781a010209e652a4f050a0080"
+    },
+    {
+      "file": "png/gozar-en-black-4096.png",
+      "bytes": 128559,
+      "sha256": "d84004aa97e493fc487cd70436d4fbd6b0ae571769c476a40093475fab766546"
+    },
+    {
+      "file": "png/gozar-en-green-1024.png",
+      "bytes": 24068,
+      "sha256": "4e66a1f0bd7e25bffa3157b11d15adb2884fc3b41e75d7bf9e4b3593f78de8cc"
+    },
+    {
+      "file": "png/gozar-en-green-2048.png",
+      "bytes": 58420,
+      "sha256": "3e81556fd5b00490e60c4c38fdb9e4fb6d80b163f1a2e4a3ccbfe1f24a04f117"
+    },
+    {
+      "file": "png/gozar-en-green-4096.png",
+      "bytes": 150479,
+      "sha256": "877611dc0d636a654438e350faaf97de85c3ec49ef6230a5c3838d4b82538f71"
+    },
+    {
+      "file": "png/gozar-en-white-1024.png",
+      "bytes": 19497,
+      "sha256": "f3f0a183ca18cd1b4ab5452a0212e8805ab27ea19b493361a4e1fa446bfa9cef"
+    },
+    {
+      "file": "png/gozar-en-white-2048.png",
+      "bytes": 45578,
+      "sha256": "67a08230aabc744fd08e2c4ea1c3a9c5df0fbc9b6a37a18012447021b5c1b730"
+    },
+    {
+      "file": "png/gozar-en-white-4096.png",
+      "bytes": 106954,
+      "sha256": "8a098739bf9775339a3e9335424e908c79b7c9a42ad3f1229f64d4e850307313"
+    },
+    {
+      "file": "png/gozar-fa-black-1024.png",
+      "bytes": 23377,
+      "sha256": "05e1882920fed3793f0353866693abe86228a1e61c8e40d0ff9e4ed7636eed48"
+    },
+    {
+      "file": "png/gozar-fa-black-2048.png",
+      "bytes": 58174,
+      "sha256": "e4bc0b7d476236ed85c145a3f630e588b460616d85c8fd8c145332e1e38713f2"
+    },
+    {
+      "file": "png/gozar-fa-black-4096.png",
+      "bytes": 158453,
+      "sha256": "8fc31f59209309f126dfb49a35187bbe7ec1e216c69e6fa74a6df6c5b43d7dee"
+    },
+    {
+      "file": "png/gozar-fa-green-1024.png",
+      "bytes": 27936,
+      "sha256": "8c7e45a4f4da665204d92a8c9029b00dacb2ae11014f6660b9c2b69bbd0692a0"
+    },
+    {
+      "file": "png/gozar-fa-green-2048.png",
+      "bytes": 68973,
+      "sha256": "5f630d79543c9a8b5cf863a8a0add168b78beed648d93db5a9b0c6a0ac6694c8"
+    },
+    {
+      "file": "png/gozar-fa-green-4096.png",
+      "bytes": 182516,
+      "sha256": "467415a1fd58ec01f21970d9c7fef00c9fd695beb29686c4c52d81bb042b0d8a"
+    },
+    {
+      "file": "png/gozar-fa-white-1024.png",
+      "bytes": 22101,
+      "sha256": "7d3d2a5786b6d1d2e0cf959c761356fe868d3a45f41406daabc397b22011c815"
+    },
+    {
+      "file": "png/gozar-fa-white-2048.png",
+      "bytes": 50592,
+      "sha256": "3d2562108180bc06489fbe9f197699fa1242474d5448ad48c1b310c6cfa56d23"
+    },
+    {
+      "file": "png/gozar-fa-white-4096.png",
+      "bytes": 123737,
+      "sha256": "75fbdf8b6bbc555184e26fcab096d04f707c96406fc30ad61b780de427153731"
+    },
+    {
+      "file": "png/mark-en-black-1024.png",
+      "bytes": 31057,
+      "sha256": "e2873549d632c698c5fd4a3d5060ca2e97ba7ba847d69c2e6eaf8e98b3b62901"
+    },
+    {
+      "file": "png/mark-en-black-256.png",
+      "bytes": 5361,
+      "sha256": "ee6352742b9388b4f19f051f85f83814e7f88538ae3118ee0e1476bae6037fe6"
+    },
+    {
+      "file": "png/mark-en-black-512.png",
+      "bytes": 12415,
+      "sha256": "73e7a356c0a8332c1611933c7e908aafa529efd34f16eda4ffc125f7f384707e"
+    },
+    {
+      "file": "png/mark-en-green-1024.png",
+      "bytes": 36684,
+      "sha256": "cbb8a48055016e81edb65998971dbe0caa405c94334537dd881583ee2743c11e"
+    },
+    {
+      "file": "png/mark-en-green-256.png",
+      "bytes": 6329,
+      "sha256": "e4a7e1cdc5f025096c76125965334e019c68d4179df8039a14fbb0ba81d44bc0"
+    },
+    {
+      "file": "png/mark-en-green-512.png",
+      "bytes": 14673,
+      "sha256": "9e5355cf195048f242c6db989433f1e36a962b528bd8a064ba3be5619b061d8b"
+    },
+    {
+      "file": "png/mark-en-white-1024.png",
+      "bytes": 25979,
+      "sha256": "73983b9f8ba7bffc8fd1a110936359dd8b323cc8390d6ba5bac1c8b8d0dd4f7c"
+    },
+    {
+      "file": "png/mark-en-white-256.png",
+      "bytes": 5122,
+      "sha256": "4ca87caa3ae3b22b56d0237ec0279f4d1c9785af37747380d34726a6d506ed33"
+    },
+    {
+      "file": "png/mark-en-white-512.png",
+      "bytes": 11656,
+      "sha256": "510c62d69490215681024f8919dab7c768b7bc41236798a32974e1469cc95c2c"
+    },
+    {
+      "file": "png/mark-fa-black-1024.png",
+      "bytes": 40358,
+      "sha256": "e30a160c75ebfc34dc7a2ac8411afccd73ce59cb9777a794a8e6199b95dffddc"
+    },
+    {
+      "file": "png/mark-fa-black-256.png",
+      "bytes": 5707,
+      "sha256": "df0d1e77852686a352a6d06bf5571fbc7343bf44c1c01316ab183b211243f88b"
+    },
+    {
+      "file": "png/mark-fa-black-512.png",
+      "bytes": 13281,
+      "sha256": "734b36d51d4be9dc6236b29214b0abff85a4088117a74f9dd6110ba0ed312401"
+    },
+    {
+      "file": "png/mark-fa-green-1024.png",
+      "bytes": 57240,
+      "sha256": "8acbc4e8cf3f1503d40ec02eb11019eaaf339b05921355026cf2989196931a6d"
+    },
+    {
+      "file": "png/mark-fa-green-256.png",
+      "bytes": 6724,
+      "sha256": "60062b724e92c6d6291eee61e1666f28cf212c9124359a18b0899edf3f98e35c"
+    },
+    {
+      "file": "png/mark-fa-green-512.png",
+      "bytes": 15695,
+      "sha256": "ea4c553844e128f8399a79167280a4835badf60cc7d22ab868a7279612b6e4d7"
+    },
+    {
+      "file": "png/mark-fa-white-1024.png",
+      "bytes": 36252,
+      "sha256": "8cb9499341585ac1d6816a7387363457b47830be664563efb286c07394f7bc0f"
+    },
+    {
+      "file": "png/mark-fa-white-256.png",
+      "bytes": 5505,
+      "sha256": "d569217eafff8b7f3fc951c85734123f838fbee1b4c71a66ec3bc2a858b6995d"
+    },
+    {
+      "file": "png/mark-fa-white-512.png",
+      "bytes": 12190,
+      "sha256": "494994c537b1c11f59d3edfca35e77649fc8583134844deefa67f94562515eca"
+    },
+    {
+      "file": "preview/brand-overview.png",
+      "bytes": 103146,
+      "sha256": "8d39abfd8fc14dab387e1c372166f59530311b6922511f688931a0f68d92d608"
+    },
+    {
+      "file": "README.md",
+      "bytes": 3681,
+      "sha256": "78c75b6a128aa50e2e89a51d035007b606c6061d68f18702449886e0bd12df2c"
+    },
+    {
+      "file": "source/approved-en.png",
+      "bytes": 1160261,
+      "sha256": "799cd09db4992c1c823770d3d1a2e9e8dcb645456b13c8b9800266758729c2d6"
+    },
+    {
+      "file": "source/approved-fa.png",
+      "bytes": 273026,
+      "sha256": "036a838b968506db51dc80f35d05bf870dfaf69966928061bf626b6b8da16f61"
+    },
+    {
+      "file": "source/english-calligraphic-prompts.md",
+      "bytes": 2783,
+      "sha256": "b58e8ca9b51b9524a381fb508460916e27c6f414199f48172a099e1dc3626f01"
+    },
+    {
+      "file": "source/green-variation-prompts.md",
+      "bytes": 4843,
+      "sha256": "fccff42eed082c73a16e3c28e85a1436ae6bec94975adb3ded736a2d25608bd6"
+    },
+    {
+      "file": "svg/android-store-en.svg",
+      "bytes": 2135,
+      "sha256": "9075b53ac926d8d866ee820372bb21769c95d0c83a959c9ce70a245c92570c65"
+    },
+    {
+      "file": "svg/android-store-fa.svg",
+      "bytes": 3379,
+      "sha256": "abb8a3faf1b73faca0860e1afcaeff19156c7e9387ee93ce0d4d838ce883e25f"
+    },
+    {
+      "file": "svg/app-icon-en-round.svg",
+      "bytes": 2136,
+      "sha256": "c0a7c1d6f857f11d482b9fda53ca16b0b7c9028d8eaa4faa1f7f96d441d62f6b"
+    },
+    {
+      "file": "svg/app-icon-en.svg",
+      "bytes": 2144,
+      "sha256": "ca9fbf2aa2dc38f11ac1b5c36bd29cef05acb61ac626048699b8314b8eaef24f"
+    },
+    {
+      "file": "svg/app-icon-fa-round.svg",
+      "bytes": 3380,
+      "sha256": "050e8e1c8e801aa8124d9542f3b550a1f94c32b7b9e4abda4a7a34c30df50957"
+    },
+    {
+      "file": "svg/app-icon-fa.svg",
+      "bytes": 3388,
+      "sha256": "cb0858be1edb0f5220735315f65ace3ba1ccae8a67db74842224329b98912b39"
+    },
+    {
+      "file": "svg/gozar-en-black.svg",
+      "bytes": 11308,
+      "sha256": "74b1a21bc97a23202d8cb909096256f2fddb764443010ad01d47ecc779d08c2d"
+    },
+    {
+      "file": "svg/gozar-en-green.svg",
+      "bytes": 11308,
+      "sha256": "5b41c4ce7a40cba25dbe62e9d4a9fc060114ec48f6b982fa6e64dfb4067a0087"
+    },
+    {
+      "file": "svg/gozar-en-white.svg",
+      "bytes": 11308,
+      "sha256": "0f812e8f063364740af5f3844b3e5643928ce13f2301cd8da95c0c23f44e6a3b"
+    },
+    {
+      "file": "svg/gozar-fa-black.svg",
+      "bytes": 9232,
+      "sha256": "c907f1ca250de5850a2b0092a970ae1a8f67332ccf6044d1a8259a1f82808d0f"
+    },
+    {
+      "file": "svg/gozar-fa-green.svg",
+      "bytes": 9232,
+      "sha256": "3951239e523fede20d1e52e3a2ae76887097fe0ecc807ead1dc25880105b8732"
+    },
+    {
+      "file": "svg/gozar-fa-white.svg",
+      "bytes": 9232,
+      "sha256": "c5ecc917b46fac606f25d9a81c7ccd0dd47051ebeffc7d946c3e47b32418a6f0"
+    },
+    {
+      "file": "svg/mark-en-black.svg",
+      "bytes": 2035,
+      "sha256": "fb2dc00c9fc8c67c0e0c94be8bb71c563c5328ea391668426413476ef2a33052"
+    },
+    {
+      "file": "svg/mark-en-green.svg",
+      "bytes": 2035,
+      "sha256": "c15d5b5c7cd17baaf4817b68b23aea3ceb83c72c92aa10a824b40732e05bebd1"
+    },
+    {
+      "file": "svg/mark-en-white.svg",
+      "bytes": 2035,
+      "sha256": "9996b64ba470c58760a65d2ec255f544e2890084eae7b75cc56a7c63ac2d73c7"
+    },
+    {
+      "file": "svg/mark-fa-black.svg",
+      "bytes": 3280,
+      "sha256": "04388f26c19251ab5b9f77b26bf3cdb924f65506b63e1ca9fc447e3eccac122b"
+    },
+    {
+      "file": "svg/mark-fa-green.svg",
+      "bytes": 3280,
+      "sha256": "ce3d633d07432a3319881bfc815c7e356fb90ecb1ddeaa772daa52629ca2d3d4"
+    },
+    {
+      "file": "svg/mark-fa-white.svg",
+      "bytes": 3280,
+      "sha256": "acd03333daa02fd82ca18de9a21dee4249fb628e3bd35ad7b62438477d414983"
+    },
+    {
+      "file": "validation.json",
+      "bytes": 175,
+      "sha256": "59fe888871bffe3de314f629d7194081005568f8b26dcdaf678746919fff0ba0"
+    },
+    {
+      "file": "webp/app-icon-en.webp",
+      "bytes": 24576,
+      "sha256": "01cfdf6063d71004bdfa2750da6ff489e5a24c0b0f39cab78d0cdbd021c9d845"
+    },
+    {
+      "file": "webp/app-icon-fa.webp",
+      "bytes": 25324,
+      "sha256": "d125b824470ddbcb5734c6a11b5daa284e7214c55b5aed8ce01f93595e32e519"
+    },
+    {
+      "file": "webp/gozar-en-green.webp",
+      "bytes": 22884,
+      "sha256": "7f337d1332b8d2666298c35ddd0d67906fd8c3d851a7ca40f2341776480b4d86"
+    },
+    {
+      "file": "webp/gozar-fa-green.webp",
+      "bytes": 23136,
+      "sha256": "fbaf153c0943224b5cc73207a60710f54244ebc953b9a1a143418e8163cdfe4c"
+    },
+    {
+      "file": "webp/mark-en-green.webp",
+      "bytes": 25278,
+      "sha256": "a832895f71353a4d2e75d3710db22a0e78a75774bd1fe06af2b8d8222ecef948"
+    },
+    {
+      "file": "webp/mark-fa-green.webp",
+      "bytes": 54342,
+      "sha256": "8c6fe8c06b2c0783616741474a8f2113b597dc5c15ff1e81abf794309b66f2c6"
+    },
+    {
+      "file": "windows/gozar-en.ico",
+      "bytes": 51885,
+      "sha256": "fae98c00b8b599637f8594f312c465881fd626cbe398160628dec6d734d9714d"
+    },
+    {
+      "file": "windows/gozar-fa.ico",
+      "bytes": 52802,
+      "sha256": "0de274bc598a09dbd05d48bf9ca67c68909ec983d0a8fca89858fa26cae320d7"
+    }
+  ]
+}

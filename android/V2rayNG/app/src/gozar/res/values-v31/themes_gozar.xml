@@ -1,0 +1,8 @@
+<resources>
+    <!-- Android 12+ system splash: plain brand background, no icon; the app draws its own short logo motion. -->
+    <style name="GozarLaunch" parent="AppThemeDayNight.NoActionBar">
+        <item name="android:windowBackground">@color/gozar_window_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/gozar_window_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+</resources>

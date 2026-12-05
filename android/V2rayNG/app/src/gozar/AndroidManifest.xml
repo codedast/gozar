@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <application>
+        <!-- Local Telegram-only proxy (tg-ws-proxy) kept alive while Telegram is in the foreground. -->
+        <service
+            android:name="com.v2ray.ang.gozar.tg.TgHelperService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Local Telegram-only MTProto relay used when the VPN cannot connect" />
+        </service>
+
+        <!-- gozar home is the launcher; upstream MainActivity stays as the "advanced" screen. -->
+        <activity
+            android:name="com.v2ray.ang.gozar.ui.GozarHomeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:theme="@style/GozarLaunch">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name="com.v2ray.ang.ui.main.MainActivity">
+            <intent-filter tools:node="remove">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

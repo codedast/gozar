@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- gozar distribution only (GozarPolicy) -->
+    <string name="gz_sub_server_locked">Servers from a subscription cannot be viewed or edited.</string>
+</resources>

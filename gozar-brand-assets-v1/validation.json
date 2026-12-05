@@ -1,0 +1,7 @@
+{
+  "svg_paths_only": true,
+  "png_readable": true,
+  "android_xml_valid": true,
+  "ico_sizes": 11,
+  "android_device_test": "Not run: no app integration in this task"
+}
