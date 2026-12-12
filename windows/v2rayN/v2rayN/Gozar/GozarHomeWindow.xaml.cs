@@ -911,6 +911,25 @@ public partial class GozarHomeWindow
         panel.Children.Add(kill);
         panel.Children.Add(Body(T.Get("kill.desc"), muted: true));
 
+        // FOFA key for the clean IP finder. A PasswordBox: no key (built-in or saved) is ever shown.
+        panel.Children.Add(new TextBlock { Text = T.Get("cleanip.key"), FontWeight = FontWeights.Bold, Margin = new Thickness(0, 10, 0, 4) });
+        var keyState = Body(T.Get(s.CleanIpFofaKey is null ? "cleanip.key.builtin" : "cleanip.key.custom"), muted: true);
+        var keyBox = new PasswordBox { FlowDirection = FlowDirection.LeftToRight, MaxLength = 64, Margin = new Thickness(0, 0, 0, 6) };
+        panel.Children.Add(keyBox);
+        panel.Children.Add(Btn(T.Get("cleanip.key.save"), "GzOutline", (_, _) =>
+        {
+            var input = keyBox.Password;
+            if (!_vm.SetFofaKey(input))
+            {
+                ShowToast(T.Get("cleanip.key.invalid"));
+                return;
+            }
+            keyBox.Clear();
+            keyState.Text = T.Get(s.CleanIpFofaKey is null ? "cleanip.key.builtin" : "cleanip.key.custom");
+            ShowToast(T.Get(s.CleanIpFofaKey is null ? "cleanip.key.cleared" : "cleanip.key.saved"));
+        }));
+        panel.Children.Add(keyState);
+
         var tech = new CheckBox { Content = T.Get("technical"), IsChecked = s.TechnicalMode, Style = (Style)FindResource("MaterialDesignCheckBox"), Margin = new Thickness(0, 4, 0, 2) };
         Toggled(tech, () => { s.TechnicalMode = tech.IsChecked == true; s.Save(); });
         panel.Children.Add(tech);

@@ -113,7 +113,7 @@ public sealed class GozarHomeViewModel : INotifyPropertyChanged
         var ips = CleanIpFinder.Sample(CleanIpFinder.CloudflareIpv4, count, Random.Shared);
         if (Settings.CleanIpUseFofa)
         {
-            var fofa = await CleanIpFinder.FetchFofaAsync(Settings.CleanIpCountry, 100, ct);
+            var fofa = await CleanIpFinder.FetchFofaAsync(Settings.CleanIpCountry, 100, ct, Settings.CleanIpFofaKey);
             Logging.SaveLog($"CleanIp FOFA candidates: {fofa.Count}");
             // FOFA's addresses first (they are known to answer), then the random sample.
             ips = [.. fofa.Concat(ips).Distinct()];
@@ -161,6 +161,20 @@ public sealed class GozarHomeViewModel : INotifyPropertyChanged
         var c = country.Trim().ToUpperInvariant();
         Settings.CleanIpCountry = c.Length == 2 && c.All(char.IsAsciiLetter) ? c : "IR";
         Settings.Save();
+    }
+
+    /// <summary>Saves the user's own FOFA key (empty clears it: the built-in key is used again).</summary>
+    public bool SetFofaKey(string input)
+    {
+        var trimmed = input.Trim();
+        var key = trimmed.Length == 0 ? null : CleanIpFinder.NormalizeFofaKey(trimmed);
+        if (trimmed.Length > 0 && key is null)
+        {
+            return false;
+        }
+        Settings.CleanIpFofaKey = key;
+        Settings.Save();
+        return true;
     }
 
     public int CleanIpServerCount => Servers.Count(s => s.IsCleanIp);

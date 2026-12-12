@@ -45,6 +45,13 @@ public static class CleanIpFinder
         return new string(k);
     }
 
+    /// <summary>A user-entered FOFA key (32 hex characters), or null when empty / not a key.</summary>
+    public static string? NormalizeFofaKey(string? input)
+    {
+        var k = input?.Trim().ToLowerInvariant();
+        return k is { Length: 32 } && k.All(Uri.IsHexDigit) ? k : null;
+    }
+
     /// <summary>True when the built-in key unmasks to a well-formed key (checked by tests, never printed).</summary>
     public static bool FofaKeyLooksValid => FofaKey() is { Length: 32 } k && k.All(Uri.IsHexDigit);
 
@@ -57,12 +64,13 @@ public static class CleanIpFinder
     /// normal way (through the tunnel when connected: fofa.info is often blocked). Empty on any error;
     /// the request URL (it contains the key) is never logged.
     /// </summary>
-    public static async Task<List<string>> FetchFofaAsync(string country, int size, CancellationToken ct)
+    public static async Task<List<string>> FetchFofaAsync(string country, int size, CancellationToken ct, string? userKey = null)
     {
         try
         {
             var q = Convert.ToBase64String(Encoding.UTF8.GetBytes(FofaQuery(country)));
-            var url = $"{FofaSearchUrl}?key={FofaKey()}&qbase64={Uri.EscapeDataString(q)}&fields=ip,port&size={size}";
+            var key = NormalizeFofaKey(userKey) ?? FofaKey();
+            var url = $"{FofaSearchUrl}?key={key}&qbase64={Uri.EscapeDataString(q)}&fields=ip,port&size={size}";
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
             var text = await client.GetStringAsync(url, ct);
             return ParseFofa(text);

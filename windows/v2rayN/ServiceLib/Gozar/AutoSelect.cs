@@ -74,6 +74,8 @@ public sealed class GozarSettings
     /// <summary>Clean IP finder: also search FOFA (more reliable source) and the country it searches.</summary>
     public bool CleanIpUseFofa { get; set; } = true;
     public string CleanIpCountry { get; set; } = "IR";
+    /// <summary>The user's own FOFA key; empty = the built-in one. Never shown back in the UI.</summary>
+    public string? CleanIpFofaKey { get; set; }
 
     /// <summary>Telegram helper route (tg-ws-proxy) on/off. Works without the VPN.</summary>
     public bool TelegramHelper { get; set; }

@@ -132,4 +132,22 @@ public class CleanIpFinderTests
     {
         await Assert.That(CleanIpFinder.FofaQuery(" ir ")).Contains("country=\"IR\"");
     }
+
+    [Test]
+    [Arguments("0123456789abcdef0123456789ABCDEF", "0123456789abcdef0123456789abcdef")]
+    [Arguments("  0123456789abcdef0123456789abcdef  ", "0123456789abcdef0123456789abcdef")]
+    public async Task AcceptsAWellFormedUserKey(string input, string expected)
+    {
+        await Assert.That(CleanIpFinder.NormalizeFofaKey(input)).IsEqualTo(expected);
+    }
+
+    [Test]
+    [Arguments("")]
+    [Arguments("short")]
+    [Arguments("0123456789abcdef0123456789abcdeg")]
+    [Arguments(null)]
+    public async Task RejectsMalformedUserKeys(string? input)
+    {
+        await Assert.That(CleanIpFinder.NormalizeFofaKey(input)).IsNull();
+    }
 }
