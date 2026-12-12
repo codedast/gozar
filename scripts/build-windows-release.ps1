@@ -44,16 +44,49 @@ gozar | Ú¯Ø°Ø± $version â€” third-party components
 - Geo data: Loyalsoldier/v2fly geosite/geoip, SagerNet sing-geoip/sing-geosite rule sets
 "@ | Set-Content -Encoding utf8 "$lic\THIRD-PARTY-NOTICES.txt"
 
+Write-Host "== support guide (both editions)"
+@"
+گذر تحریم | gozartahrim — نسخهٔ $version
+
+پشتیبانی در تلگرام: @mehrzero   (https://t.me/mehrzero)
+کانال: @gozartahrim   (https://t.me/gozartahrim)
+خرید و تمدید: @gozartahrimbot
+
+نسخهٔ قابل‌حمل (portable):
+1. پوشه را در جایی مثل Documents یا Desktop باز کنید (نه داخل Program Files).
+2. gozar.exe را اجرا کنید. بار اول ویندوز اجازهٔ مدیر می‌خواهد (برای حالت TUN و کیل‌سوییچ)؛
+   بعد از آن دیگر نمی‌پرسد.
+3. لینک اشتراک را اضافه کنید و «اتصال» را بزنید.
+پیش از پاک کردن پوشه، در گذر «تنظیمات › خروج از گذر» را بزنید تا اینترنت عادی برگردد.
+برای نصب کامل (اجرای خودکار با ویندوز) از فایل setup استفاده کنید.
+
+Support on Telegram: @mehrzero (https://t.me/mehrzero)
+Portable: unzip outside Program Files, run gozar.exe (Windows asks for admin once, for TUN and
+the kill switch), add your subscription link, press Connect. Before deleting the folder, use
+Settings > Exit gozar so the normal internet comes back.
+"@ | Set-Content -Encoding utf8 "$app\README-gozartahrim.txt"
+
 Write-Host "== portable zip"
-$zip = "$dist\gozar-$version-win-x64-portable.zip"
+$zip = "$dist\gozartahrim-$version-win-x64-portable.zip"
 if (Test-Path $zip) { Remove-Item $zip }
-Compress-Archive -Path "$app\*" -DestinationPath $zip -CompressionLevel Optimal
+# One top folder inside the zip, so unzipping never scatters files.
+$stage = "$dist\_portable"
+if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+New-Item -ItemType Directory -Force "$stage\gozartahrim" | Out-Null
+Copy-Item "$app\*" "$stage\gozartahrim\" -Recurse
+Compress-Archive -Path "$stage\gozartahrim" -DestinationPath $zip -CompressionLevel Optimal
+Remove-Item $stage -Recurse -Force
 
 if (-not $NoInstaller) {
     Write-Host "== installer"
     & "C:\Android\InnoSetup6\ISCC.exe" "/DAppVersion=$version" "/DSourceDir=$app" "$root\windows\installer\gozar.iss" | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "installer build failed" }
 }
+
+Write-Host "== checksums"
+Get-ChildItem $dist -File -Filter "gozartahrim-$version-*" | ForEach-Object {
+    "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name
+} | Set-Content -Encoding ascii "$dist\gozartahrim-$version-SHA256SUMS.txt"
 
 Write-Host "== result"
 Get-ChildItem $dist -File | Select-Object Name, @{n = "MB"; e = { [math]::Round($_.Length / 1MB, 1) } } | Format-Table | Out-Host

@@ -98,6 +98,14 @@ public class Global
     public const string StringFalse = "false";
     public const int SqliteMaxBatchSize = 10000;
     public static readonly TimeSpan LocalFetch = TimeSpan.FromSeconds(5);
+
+    /// <summary>
+    /// gozar: real-delay test budget per server. The first request includes the whole cold start
+    /// (TCP + TLS + XHTTP/WS setup through a CDN), which on Iranian networks often takes longer than
+    /// 5 s; with LocalFetch every such working server was reported dead (-1) and Auto could not pick.
+    /// The reported delay is still the fastest (warm) of the two requests.
+    /// </summary>
+    public static readonly TimeSpan RealPingTimeout = TimeSpan.FromSeconds(20);
     // gozar: slow DNS on some Iranian networks needs longer direct timeouts (still bounded).
     public static readonly TimeSpan DirectFetch = TimeSpan.FromSeconds(25);
     public static readonly TimeSpan ProxyFetch = TimeSpan.FromSeconds(30);

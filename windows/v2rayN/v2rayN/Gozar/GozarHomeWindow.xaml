@@ -307,10 +307,11 @@
                                 </DockPanel>
                                 <StackPanel x:Name="panelTable" Visibility="Collapsed">
                                     <DockPanel Margin="0,6,0,0">
-                                        <Button
-                                            x:Name="btnTestDelays"
-                                            DockPanel.Dock="Right"
-                                            Style="{StaticResource GzText}" />
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                            <Button x:Name="btnRemoveCleanIps" Style="{StaticResource GzText}" />
+                                            <Button x:Name="btnFindIp" Style="{StaticResource GzText}" />
+                                            <Button x:Name="btnTestDelays" Style="{StaticResource GzText}" />
+                                        </StackPanel>
                                         <CheckBox
                                             x:Name="chkAuto"
                                             VerticalAlignment="Center"

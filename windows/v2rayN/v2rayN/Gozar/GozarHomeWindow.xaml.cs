@@ -60,7 +60,9 @@ public partial class GozarHomeWindow
         btnViewSimple.Click += (_, _) => _vm.SetServerTable(false);
         btnViewTable.Click += (_, _) => _vm.SetServerTable(true);
         btnTestDelays.Click += async (_, _) => await _vm.TestDelaysAsync();
-        chkAuto.Click += (_, _) => { if (!_renderingServers) { _vm.SetAutoSelect(chkAuto.IsChecked == true); Render(); } };
+        btnFindIp.Click += (_, _) => ShowCleanIp();
+        btnRemoveCleanIps.Click += async (_, _) => { await _vm.RemoveCleanIpServersAsync(); ShowToast(T.Get("cleanip.removed")); };
+        Toggled(chkAuto, () => { if (!_renderingServers) { _vm.SetAutoSelect(chkAuto.IsChecked == true); Render(); } });
         gridServers.SelectionChanged += async (_, _) =>
         {
             if (!_renderingServers && gridServers.SelectedItem is ServerRow row && row.Id != _vm.SelectedId)
@@ -195,8 +197,8 @@ public partial class GozarHomeWindow
         txtDelays.Text = string.Join("  ·  ", parts);
 
         _renderingServers = true;
-        rbProxy.IsChecked = _vm.Settings.ConnectMode == GozarConnectMode.SystemProxy;
-        rbTun.IsChecked = _vm.Settings.ConnectMode == GozarConnectMode.Tun;
+        rbProxy.IsChecked = (_vm.Settings.ConnectMode ?? GozarConnectMode.Tun) == GozarConnectMode.SystemProxy;
+        rbTun.IsChecked = (_vm.Settings.ConnectMode ?? GozarConnectMode.Tun) == GozarConnectMode.Tun;
         var items = new List<ComboBoxItem>
         {
             new() { Content = T.Get("auto"), Tag = "auto", ToolTip = T.Get("auto.desc") },
@@ -213,7 +215,7 @@ public partial class GozarHomeWindow
 
         // Local proxy endpoint, shown for System Proxy mode (apps can also be pointed at it manually).
         txtPort.Text = T.F("port.label", _vm.LocalEndpoint);
-        panelPort.Visibility = _vm.Settings.ConnectMode == GozarConnectMode.Tun ? Visibility.Collapsed : Visibility.Visible;
+        panelPort.Visibility = (_vm.Settings.ConnectMode ?? GozarConnectMode.Tun) == GozarConnectMode.Tun ? Visibility.Collapsed : Visibility.Visible;
 
         var unread = _vm.News.Unread;
         btnNews.Content = unread > 0 ? $"{T.Get("news.title")} ({Num(unread)})" : T.Get("news.title");
@@ -308,6 +310,10 @@ public partial class GozarHomeWindow
         chkAuto.IsChecked = _vm.Settings.AutoSelect;
         btnTestDelays.Content = T.Get(_vm.DelayTesting ? "delays.testing" : "delays.test");
         btnTestDelays.IsEnabled = !_vm.DelayTesting;
+        btnFindIp.Content = T.Get("cleanip.button");
+        var cleanCount = _vm.CleanIpServerCount;
+        btnRemoveCleanIps.Content = T.F("cleanip.remove", Num(cleanCount));
+        btnRemoveCleanIps.Visibility = cleanCount > 0 ? Visibility.Visible : Visibility.Collapsed;
         if (!table)
         {
             return;
@@ -331,6 +337,94 @@ public partial class GozarHomeWindow
         gridServers.SelectedItem = gridServers.Items.Cast<ServerRow>().FirstOrDefault(r => r.Id == _vm.SelectedId);
     }
 
+    /// <summary>Clean IP finder dialog for the server selected in the table (or the current one).</summary>
+    private void ShowCleanIp()
+    {
+        var id = (gridServers.SelectedItem as ServerRow)?.Id ?? _vm.SelectedId;
+        var server = _vm.Servers.FirstOrDefault(s => s.Id == id);
+        var panel = new StackPanel { MinWidth = 460, MaxWidth = 560 };
+        panel.Children.Add(TitleText(T.Get("cleanip.title")));
+        panel.Children.Add(Body(T.Get("cleanip.body"), muted: true));
+        if (server is null || !server.CanFindIp)
+        {
+            panel.Children.Add(Body(T.Get("cleanip.notCandidate")));
+            panel.Children.Add(Btn(T.Get("add.cancel"), "GzText", (_, _) => CloseOverlay()));
+            OpenOverlay(panel);
+            return;
+        }
+        panel.Children.Add(Body(T.F("cleanip.server", server.Name)));
+        var fofa = new CheckBox { Content = T.Get("cleanip.fofa"), IsChecked = _vm.Settings.CleanIpUseFofa, Style = (Style)FindResource("MaterialDesignCheckBox"), Margin = new Thickness(0, 0, 0, 6) };
+        var country = new TextBox { Text = _vm.Settings.CleanIpCountry, Width = 60, MaxLength = 2, FlowDirection = FlowDirection.LeftToRight, Margin = new Thickness(8, 0, 8, 0) };
+        var countryRow = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 10) };
+        countryRow.Children.Add(new TextBlock { Text = T.Get("cleanip.country"), VerticalAlignment = VerticalAlignment.Center });
+        countryRow.Children.Add(country);
+        Toggled(fofa, () => country.IsEnabled = fofa.IsChecked == true);
+        country.IsEnabled = fofa.IsChecked == true;
+        panel.Children.Add(fofa);
+        panel.Children.Add(countryRow);
+        var progress = Body("");
+        var list = new StackPanel { FlowDirection = FlowDirection.LeftToRight, Margin = new Thickness(0, 0, 0, 8) };
+        panel.Children.Add(progress);
+        panel.Children.Add(list);
+        var row = new UniformGrid { Columns = 2 };
+        CancellationTokenSource? cts = null;
+        List<CleanIpFinder.Result> best = [];
+        Button? add = null;
+        var start = Btn(T.Get("cleanip.start"), "GzButton", async (sender, _) =>
+        {
+            var b = (Button)sender;
+            if (cts is not null)
+            {
+                cts.Cancel();
+                return;
+            }
+            cts = new CancellationTokenSource();
+            _vm.SetCleanIpOptions(fofa.IsChecked == true, country.Text);
+            country.Text = _vm.Settings.CleanIpCountry;
+            b.Content = T.Get("cleanip.cancel");
+            add!.Visibility = Visibility.Collapsed;
+            list.Children.Clear();
+            try
+            {
+                var results = await _vm.FindCleanIpsAsync(server.Id, 80, (done, total, ok) =>
+                    Dispatcher.BeginInvoke(() => progress.Text = T.F("cleanip.progress", Num(done), Num(total), Num(ok))), cts.Token);
+                best = results.Where(r => r.TlsOk).Take(5).ToList();
+                if (best.Count == 0)
+                {
+                    progress.Text = T.Get("cleanip.none");
+                }
+                else
+                {
+                    list.Children.Add(new TextBlock { Text = T.Get("cleanip.found"), FlowDirection = T.IsFa ? FlowDirection.RightToLeft : FlowDirection.LeftToRight, Margin = new Thickness(0, 0, 0, 4) });
+                    foreach (var r in best)
+                    {
+                        list.Children.Add(new TextBlock { Text = $"{r.Ip}    {r.LatencyMs} ms", FontFamily = new FontFamily("Consolas"), Margin = new Thickness(8, 1, 0, 1) });
+                    }
+                    add.Content = T.F("cleanip.add", Num(best.Count));
+                    add.Visibility = Visibility.Visible;
+                }
+            }
+            finally
+            {
+                cts.Dispose();
+                cts = null;
+                b.Content = T.Get("cleanip.start");
+            }
+        }, new Thickness(6, 4, 0, 4));
+        add = Btn("", "GzOutline", async (_, _) =>
+        {
+            var n = await _vm.AddCleanIpServersAsync(server.Id, best);
+            CloseOverlay();
+            ShowToast(T.F("cleanip.added", Num(n)));
+        });
+        add.Visibility = Visibility.Collapsed;
+        row.Children.Add(Btn(T.Get("add.cancel"), "GzText", (_, _) => { cts?.Cancel(); CloseOverlay(); }, new Thickness(0, 4, 6, 4)));
+        row.Children.Add(start);
+        panel.Children.Add(add);
+        panel.Children.Add(row);
+        OpenOverlay(panel);
+    }
+
     private async Task OnServerPicked()
     {
         if (_renderingServers || cmbServer.SelectedItem is not ComboBoxItem item)
@@ -347,6 +441,34 @@ public partial class GozarHomeWindow
         {
             await _vm.SelectAsync(tag);
         }
+    }
+
+    /// <summary>
+    /// Runs <paramref name="onChange"/> when the box is checked or unchecked by any means: mouse, keyboard,
+    /// or UI Automation (screen readers toggle without a Click event). Changes made inside the handler
+    /// itself (e.g. putting the box back) do not re-enter it.
+    /// </summary>
+    private static void Toggled(CheckBox box, Action onChange)
+    {
+        var busy = false;
+        RoutedEventHandler h = (_, _) =>
+        {
+            if (busy)
+            {
+                return;
+            }
+            busy = true;
+            try
+            {
+                onChange();
+            }
+            finally
+            {
+                busy = false;
+            }
+        };
+        box.Checked += h;
+        box.Unchecked += h;
     }
 
     // ---------- formatting ----------
@@ -670,12 +792,12 @@ public partial class GozarHomeWindow
             }
         });
         add.IsEnabled = _vm.TelegramHelperOn;
-        tgToggle.Click += (_, _) =>
+        Toggled(tgToggle, () =>
         {
             var on = _vm.SetTelegramHelper(tgToggle.IsChecked == true);
             tgToggle.IsChecked = on;
             add.IsEnabled = on;
-        };
+        });
         panel.Children.Add(tgToggle);
         panel.Children.Add(add);
         panel.Children.Add(Body(T.Get("tg.steps"), muted: true));
@@ -764,33 +886,33 @@ public partial class GozarHomeWindow
 
         panel.Children.Add(new Separator { Margin = new Thickness(0, 10, 0, 10) });
         var iran = new CheckBox { Content = T.Get("routing.iranDirect"), IsChecked = s.IranDirect, Style = (Style)FindResource("MaterialDesignCheckBox"), Margin = new Thickness(0, 4, 0, 2) };
-        iran.Click += async (_, _) => await _vm.SetIranDirectAsync(iran.IsChecked == true);
+        Toggled(iran, async () => await _vm.SetIranDirectAsync(iran.IsChecked == true));
         panel.Children.Add(iran);
         panel.Children.Add(Body(T.Get("routing.iranDirect.desc"), muted: true));
 
         var auto = new CheckBox { Content = T.Get("autoSelect"), IsChecked = s.AutoSelect, Style = (Style)FindResource("MaterialDesignCheckBox"), Margin = new Thickness(0, 4, 0, 2) };
-        auto.Click += (_, _) => { _vm.SetAutoSelect(auto.IsChecked == true); Render(); };
+        Toggled(auto, () => { _vm.SetAutoSelect(auto.IsChecked == true); Render(); });
         panel.Children.Add(auto);
         panel.Children.Add(Body(T.Get("auto.desc") + " " + T.Get("auto.note"), muted: true));
 
         var startup = new CheckBox { Content = T.Get("autorun"), IsChecked = AppManager.Instance.Config.GuiItem.AutoRun, Style = (Style)FindResource("MaterialDesignCheckBox"), Margin = new Thickness(0, 4, 0, 2) };
-        startup.Click += async (_, _) =>
+        Toggled(startup, async () =>
         {
             var cfg = AppManager.Instance.Config;
             cfg.GuiItem.AutoRun = startup.IsChecked == true;
             await AutoStartupHandler.UpdateTask(cfg);
             await ConfigHandler.SaveConfig(cfg);
-        };
+        });
         panel.Children.Add(startup);
         panel.Children.Add(Body(T.Get("autorun.desc"), muted: true));
 
         var kill = new CheckBox { Content = T.Get("kill.title"), IsChecked = s.KillSwitch, Style = (Style)FindResource("MaterialDesignCheckBox"), Margin = new Thickness(0, 4, 0, 2) };
-        kill.Click += (_, _) => _vm.SetKillSwitch(kill.IsChecked == true);
+        Toggled(kill, () => _vm.SetKillSwitch(kill.IsChecked == true));
         panel.Children.Add(kill);
         panel.Children.Add(Body(T.Get("kill.desc"), muted: true));
 
         var tech = new CheckBox { Content = T.Get("technical"), IsChecked = s.TechnicalMode, Style = (Style)FindResource("MaterialDesignCheckBox"), Margin = new Thickness(0, 4, 0, 2) };
-        tech.Click += (_, _) => { s.TechnicalMode = tech.IsChecked == true; s.Save(); };
+        Toggled(tech, () => { s.TechnicalMode = tech.IsChecked == true; s.Save(); });
         panel.Children.Add(tech);
         panel.Children.Add(Body(T.Get("technical.desc"), muted: true));
 

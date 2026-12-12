@@ -68,6 +68,13 @@ public sealed class GozarSettings
     /// <summary>Server list look: false = simple menu (gozar), true = v2rayN-style table.</summary>
     public bool ServerTable { get; set; }
 
+    /// <summary>Servers gozar added with a clean IP (copies of a subscription server); removable as a group.</summary>
+    public List<string> CleanIpServerIds { get; set; } = [];
+
+    /// <summary>Clean IP finder: also search FOFA (more reliable source) and the country it searches.</summary>
+    public bool CleanIpUseFofa { get; set; } = true;
+    public string CleanIpCountry { get; set; } = "IR";
+
     /// <summary>Telegram helper route (tg-ws-proxy) on/off. Works without the VPN.</summary>
     public bool TelegramHelper { get; set; }
 

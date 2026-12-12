@@ -73,15 +73,16 @@ public static class ConnectionHandler
         try
         {
             using var timeoutCts = new CancellationTokenSource();
-            timeoutCts.CancelAfter(Global.LocalFetch);
+            timeoutCts.CancelAfter(Global.RealPingTimeout);
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeoutCts.Token);
             var linkedToken = linkedCts.Token;
             using var client = new HttpClient(new SocketsHttpHandler()
             {
                 Proxy = webProxy,
                 UseProxy = webProxy != null,
-                ConnectTimeout = Global.LocalFetch,
+                ConnectTimeout = Global.RealPingTimeout,
             });
+            client.Timeout = Global.RealPingTimeout;
 
             List<int> oneTime = [];
             for (var i = 0; i < 2; i++)

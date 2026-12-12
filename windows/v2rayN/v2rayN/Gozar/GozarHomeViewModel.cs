@@ -17,6 +17,10 @@ public sealed record ServerOption(string Id, string Name)
     public int Port { get; init; }
     public string Transport { get; init; } = "";
     public string Tls { get; init; } = "";
+    /// <summary>Behind TLS with a domain: the clean IP finder can make copies of it.</summary>
+    public bool CanFindIp { get; init; }
+    /// <summary>A copy gozar added with a clean IP.</summary>
+    public bool IsCleanIp { get; init; }
 }
 
 /// <summary>
@@ -94,6 +98,95 @@ public sealed class GozarHomeViewModel : INotifyPropertyChanged
         {
             DelayTesting = false;
         }
+    }
+
+    // ---------- clean IP finder ----------
+
+    /// <summary>Tests random Cloudflare addresses from the user's own network with the server's SNI.</summary>
+    public async Task<List<CleanIpFinder.Result>> FindCleanIpsAsync(string serverId, int count, Action<int, int, int> progress, CancellationToken ct)
+    {
+        var p = await AppManager.Instance.GetProfileItem(serverId);
+        if (p is null || !CleanIpFinder.IsCandidateServer(p))
+        {
+            return [];
+        }
+        var ips = CleanIpFinder.Sample(CleanIpFinder.CloudflareIpv4, count, Random.Shared);
+        if (Settings.CleanIpUseFofa)
+        {
+            var fofa = await CleanIpFinder.FetchFofaAsync(Settings.CleanIpCountry, 100, ct);
+            Logging.SaveLog($"CleanIp FOFA candidates: {fofa.Count}");
+            // FOFA's addresses first (they are known to answer), then the random sample.
+            ips = [.. fofa.Concat(ips).Distinct()];
+        }
+        int done = 0, ok = 0;
+        return await CleanIpFinder.TestAsync(ips, p.Port, CleanIpFinder.SniOf(p), 16, TimeSpan.FromSeconds(3), r =>
+        {
+            var d = Interlocked.Increment(ref done);
+            var o = r.TlsOk ? Interlocked.Increment(ref ok) : Volatile.Read(ref ok);
+            progress(d, ips.Count, o);
+        }, ct);
+    }
+
+    /// <summary>Adds copies of the server that connect to the given addresses; returns how many were added.</summary>
+    public async Task<int> AddCleanIpServersAsync(string serverId, IReadOnlyList<CleanIpFinder.Result> picks)
+    {
+        var src = await AppManager.Instance.GetProfileItem(serverId);
+        if (src is null)
+        {
+            return 0;
+        }
+        var baseName = (src.Remarks.IsNullOrEmpty() ? src.Address : src.Remarks).Trim();
+        if (baseName.Length > 24)
+        {
+            baseName = baseName[..24];
+        }
+        var added = 0;
+        foreach (var r in picks)
+        {
+            var clone = CleanIpFinder.CloneWithIp(src, r.Ip, $"{baseName} · IP {r.Ip}");
+            if (await ConfigHandler.AddServerCommon(_config, clone) == 0)
+            {
+                Settings.CleanIpServerIds.Add(clone.IndexId);
+                added++;
+            }
+        }
+        Settings.Save();
+        await ReloadAsync();
+        return added;
+    }
+
+    public void SetCleanIpOptions(bool useFofa, string country)
+    {
+        Settings.CleanIpUseFofa = useFofa;
+        var c = country.Trim().ToUpperInvariant();
+        Settings.CleanIpCountry = c.Length == 2 && c.All(char.IsAsciiLetter) ? c : "IR";
+        Settings.Save();
+    }
+
+    public int CleanIpServerCount => Servers.Count(s => s.IsCleanIp);
+
+    /// <summary>Removes every server gozar added with a clean IP.</summary>
+    public async Task RemoveCleanIpServersAsync()
+    {
+        var items = new List<ProfileItem>();
+        foreach (var id in Settings.CleanIpServerIds)
+        {
+            if (await AppManager.Instance.GetProfileItem(id) is { } p)
+            {
+                items.Add(p);
+            }
+        }
+        if (items.Count > 0)
+        {
+            if (items.Any(i => i.IndexId == SelectedId) && Servers.FirstOrDefault(s => !s.IsCleanIp) is { } keep)
+            {
+                await SelectAsync(keep.Id, fromAuto: Settings.AutoSelect);
+            }
+            await ConfigHandler.RemoveServers(_config, items);
+        }
+        Settings.CleanIpServerIds.Clear();
+        Settings.Save();
+        await ReloadAsync();
     }
 
     public void SetServerTable(bool table)
@@ -181,6 +274,8 @@ public sealed class GozarHomeViewModel : INotifyPropertyChanged
                     Port = p.Port,
                     Transport = p.Network ?? "",
                     Tls = p.StreamSecurity ?? "",
+                    CanFindIp = CleanIpFinder.IsCandidateServer(p),
+                    IsCleanIp = Settings.CleanIpServerIds.Contains(p.IndexId),
                 }).ToList();
 
         Primary = primary;
@@ -747,7 +842,7 @@ public sealed class GozarHomeViewModel : INotifyPropertyChanged
             return null;
         }
         _testCts?.Cancel();
-        _testCts = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+        _testCts = new CancellationTokenSource(TimeSpan.FromSeconds(60));
         var results = new ConcurrentDictionary<string, int>();
         var profiles = await AppManager.Instance.ProfileItems(Primary.Id) ?? [];
         var service = new SpeedtestService(_config, r =>
@@ -775,6 +870,7 @@ public sealed class GozarHomeViewModel : INotifyPropertyChanged
     {
         if (!Settings.AutoSelect || Conn is not (ConnState.Connected or ConnState.NoInternet))
         {
+            Logging.SaveLog($"AutoSelect check skipped: auto={Settings.AutoSelect} state={Conn}");
             return;
         }
         await VerifyAsync();
@@ -782,11 +878,14 @@ public sealed class GozarHomeViewModel : INotifyPropertyChanged
         var results = await RunRealPingAsync();
         if (results is null)
         {
+            Logging.SaveLog("AutoSelect check: no test results");
             return;
         }
         var best = AutoSelect.Best(results, Servers.Select(s => s.Id));
         var now = DateTimeOffset.UtcNow;
-        if (AutoSelect.ShouldSwitch(SelectedId, current, best, best is null ? null : results[best], Settings.LastAutoSwitchAt, now))
+        var sw = AutoSelect.ShouldSwitch(SelectedId, current, best, best is null ? null : results[best], Settings.LastAutoSwitchAt, now);
+        Logging.SaveLog($"AutoSelect check: current={current?.ToString() ?? "failed"} ok={results.Count}/{Servers.Count} best={(best is null ? "-" : results[best].ToString())} switch={sw}");
+        if (sw)
         {
             Settings.LastAutoSwitchAt = now;
             Settings.Save();

@@ -1,4 +1,4 @@
-using System.Text.Json;
+﻿using System.Text.Json;
 
 namespace ServiceLib.Gozar;
 
@@ -116,7 +116,10 @@ public static class KillSwitch
         try
         {
             await CleanupLegacyFirewallAsync(settings);
-            WfpKillSwitch.Engage(programs, Utils.ContainsInterfaceName(TunAlias) ? TunAlias : null);
+            // Off the UI thread: filter setup and resetting old connections can take a few seconds.
+            var tun = Utils.ContainsInterfaceName(TunAlias) ? TunAlias : null;
+            var list = programs.ToList();
+            await Task.Run(() => WfpKillSwitch.Engage(list, tun));
         }
         catch (Exception ex)
         {
@@ -137,7 +140,7 @@ public static class KillSwitch
         }
         try
         {
-            WfpKillSwitch.Release();
+            await Task.Run(WfpKillSwitch.Release);
             await CleanupLegacyFirewallAsync(settings);
         }
         catch (Exception ex)

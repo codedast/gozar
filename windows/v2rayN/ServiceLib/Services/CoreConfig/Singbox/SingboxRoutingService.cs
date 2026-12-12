@@ -68,10 +68,24 @@ public partial class CoreConfigSingboxService
                 var lstDirectExe = BuildRoutingDirectExe();
                 if (lstDirectExe.Count > 0)
                 {
+                    // The cores' own lookups (server host names; the delay-test core has no DNS of its
+                    // own and asks the system resolver, i.e. the TUN's DNS address) are answered by
+                    // sing-box ...
                     _coreConfig.route.rules.Add(new()
                     {
                         port = [53],
                         action = "hijack-dns",
+                        process_path = lstDirectExe,
+                    });
+                    // gozar: ... from the direct resolver, never through the proxy. Upstream sent them
+                    // to the remote (proxied) resolver: when the current server died, no server name
+                    // could be resolved any more, so Auto could never switch away and the delay test
+                    // failed for every server. The kill switch allows the cores out.
+                    _coreConfig.dns ??= new Dns4Sbox();
+                    _coreConfig.dns.rules ??= [];
+                    _coreConfig.dns.rules.Insert(0, new()
+                    {
+                        server = Global.SingboxDirectDNSTag,
                         process_path = lstDirectExe,
                     });
 
